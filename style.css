@@ -37,3 +37,14 @@ html,body{overflow-x:hidden;max-width:100%}.phrase{flex-wrap:wrap}.phrase span{m
   .tabs{max-width:100%}
   .opt{min-width:0}
 }
+
+#study-auth-overlay{position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.study-auth-card{background:#fff;border-radius:18px;padding:22px 18px;width:100%;max-width:360px;box-shadow:0 24px 70px rgba(15,23,42,.35)}
+.study-auth-brand{font-size:20px;font-weight:800;color:#312e81;margin-bottom:4px}
+.study-auth-sub{color:#6b7280;font-size:13px;line-height:1.6;margin:0 0 12px}
+.study-auth-card label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+.study-auth-card input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #d1d5db;border-radius:10px;font:inherit}
+.study-auth-card button{width:100%;border:0;border-radius:10px;padding:12px;margin-top:14px;background:#4338ca;color:#fff;font-weight:700;font-size:15px}
+.study-auth-card button:disabled{opacity:.6}
+.study-auth-msg{color:#b91c1c;font-size:12.5px;margin-top:8px;min-height:18px}
+

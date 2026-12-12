@@ -61,6 +61,7 @@
   <p class="small muted" style="margin-top:12px">英语/合规为云端实时数据；高数/C语言周测仍在本地，完整看板为最近一次快照。</p>
 </div>
 </div>
+<script src="auth.js"></script>
 <script>
 const SB_URL = "https://thtdzlvjgrhpzomyktlr.supabase.co";
 const SB_KEY = "sb_publishable_SR2kVXH0peBVONqTelCV-w_YFdnBXG2";
@@ -100,7 +101,8 @@ function daysLeft(){const t = new Date('2026-12-31T00:00:00+08:00'); return Math
 function showGate(msg){$('gate').style.display='block';$('content').style.display='none';if(msg){$('gateMsg').style.display='block';$('gateMsg').textContent=msg;}}
 async function load(){
   try {
-    const r = await fetch(SB_URL + '/rest/v1/submissions?select=type,item_id,score,total,created_at&order=created_at.desc&limit=100', {headers: SB_HEADERS});
+    await window.studyAuth.ready();
+    const r = await window.studyAuth.authFetch(SB_URL + '/rest/v1/submissions?select=type,item_id,score,total,created_at&order=created_at.desc&limit=100');
     const j = await r.json();
     if(!r.ok) throw new Error(j.message || '读取失败');
     render(Array.isArray(j) ? j : []);

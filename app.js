@@ -29,8 +29,9 @@ function grade(type, itemId, answers){
 }
 async function api(path, opts){
   opts = opts || {};
+  await window.studyAuth.ready();
   if(path === '/api/records'){
-    const r = await fetch(SB_URL + '/rest/v1/submissions?select=id,type,item_id,score,total,created_at&order=created_at.desc&limit=100', {headers: SB_HEADERS});
+    const r = await window.studyAuth.authFetch(SB_URL + '/rest/v1/submissions?select=id,type,item_id,score,total,created_at&order=created_at.desc&limit=100');
     const j = await r.json();
     if(!r.ok) throw new Error(j.message || ('读取失败 ' + r.status));
     return {records: Array.isArray(j) ? j : []};
@@ -40,9 +41,9 @@ async function api(path, opts){
     const result = grade(body.type, body.item_id, body.answers || []);
     if(!result) throw new Error('找不到对应题目');
     const created = new Date().toISOString();
-    const r = await fetch(SB_URL + '/rest/v1/submissions', {
+    const r = await window.studyAuth.authFetch(SB_URL + '/rest/v1/submissions', {
       method: 'POST',
-      headers: Object.assign({}, SB_HEADERS, {'Prefer': 'return=representation'}),
+      headers: {'Content-Type': 'application/json', 'Prefer': 'return=representation'},
       body: JSON.stringify({type: body.type, item_id: body.item_id, answers: body.answers || [], score: result.score, total: result.total, created_at: created})
     });
     const j = await r.json();
