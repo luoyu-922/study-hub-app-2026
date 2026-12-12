@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习进度看板 · 高数 &amp; C语言</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1e2532; --muted:#6b7280; --line:#e6e9f0;
+    --blue:#4f7cff; --orange:#f97316; --green:#16a34a; --red:#dc2626;
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.04);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 18px 70px;}
+  header.hero{background:linear-gradient(135deg,#1e293b,#312e81 55%,#4f46e5);color:#fff;border-radius:20px;padding:26px 30px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;}
+  header.hero h1{margin:0;font-size:24px;letter-spacing:.5px;}
+  header.hero .sub{opacity:.8;font-size:13px;margin-top:6px;}
+  .countdown{text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:10px 22px;min-width:150px;}
+  .countdown b{font-size:30px;display:block;line-height:1.2;}
+  .countdown span{font-size:12px;opacity:.85;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin-top:18px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);}
+  .kpi .label{font-size:12.5px;color:var(--muted);}
+  .kpi .value{font-size:26px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;}
+  .kpi .value small{font-size:13px;font-weight:400;color:var(--muted);}
+  .kpi .foot{font-size:12px;color:var(--muted);margin-top:2px;}
+  .up{color:var(--green);} .down{color:var(--red);}
+  section.block{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:18px;box-shadow:var(--shadow);}
+  section.block h2{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px;}
+  section.block .sub{color:var(--muted);font-size:12.5px;margin-bottom:14px;}
+  .grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr;}}
+  canvas{width:100%;height:260px;display:block;}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px;}
+  .legend i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle;}
+  .weak-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .weak-item:last-child{border-bottom:none;}
+  .weak-item .name{flex:1;font-size:14px;}
+  .weak-item .name small{color:var(--muted);display:block;font-size:12px;}
+  .pill{font-size:11.5px;border-radius:999px;padding:2px 9px;white-space:nowrap;}
+  .pill.math{background:#eef2ff;color:#4338ca;}
+  .pill.c{background:#fff7ed;color:#c2410c;}
+  .mastery-num{font-weight:700;font-variant-numeric:tabular-nums;min-width:38px;text-align:right;}
+  .subject-card{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;}
+  .subject-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfcff,#fff);}
+  .subject-head .dot{width:12px;height:12px;border-radius:50%;}
+  .subject-head h3{margin:0;font-size:18px;}
+  .subject-head .nums{margin-left:auto;display:flex;gap:20px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;}
+  .subject-head .nums b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .statusbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#eef0f5;margin:12px 22px 0;}
+  .statusbar i{display:block;height:100%;}
+  .statusbar .learned{background:#22c55e;} .statusbar .learning{background:#f59e0b;} .statusbar .notstarted{background:#d1d5db;}
+  .statuslegend{display:flex;gap:14px;font-size:12px;color:var(--muted);padding:8px 22px 2px;flex-wrap:wrap;}
+  .statuslegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;}
+  .chapters{padding:8px 22px 18px;}
+  details.chapter{border-top:1px solid var(--line);padding:10px 0;}
+  details.chapter summary{cursor:pointer;display:flex;align-items:center;gap:12px;list-style:none;font-size:14.5px;font-weight:600;}
+  details.chapter summary::-webkit-details-marker{display:none;}
+  details.chapter summary .arrow{color:var(--muted);transition:.2s;font-size:12px;}
+  details.chapter[open] summary .arrow{transform:rotate(90deg);}
+  details.chapter summary .chap-meta{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:10px;}
+  .chap-bar{width:130px;height:8px;border-radius:99px;background:#eef0f5;overflow:hidden;}
+  .chap-bar i{display:block;height:100%;border-radius:99px;}
+  .kp-list{padding:8px 0 2px 20px;}
+  .kp-row{display:grid;grid-template-columns:minmax(150px,1.6fr) 150px 70px 56px 90px;gap:12px;align-items:center;padding:6px 0;font-size:13.5px;}
+  @media(max-width:700px){.kp-row{grid-template-columns:1fr 90px 50px;}.kp-row .kp-last,.kp-row .kp-conf{display:none;}}
+  .kp-row .kp-name{display:flex;align-items:center;gap:8px;}
+  .kp-row .kp-name .w{font-size:10.5px;color:#b45309;background:#fef3c7;border-radius:4px;padding:0 5px;}
+  .kp-row .kp-name.dim{color:#9ca3af;}
+  .meter{height:9px;background:#eef0f5;border-radius:99px;overflow:hidden;}
+  .meter i{display:block;height:100%;border-radius:99px;}
+  .kp-tag{font-size:11px;border-radius:999px;padding:1px 8px;white-space:nowrap;text-align:center;}
+  .kp-tag.untested{background:#f3f4f6;color:#9ca3af;}
+  .kp-tag.weak{background:#fef2f2;color:#b91c1c;}
+  .kp-tag.consolidating{background:#fff7ed;color:#c2410c;}
+  .kp-tag.basic{background:#fefce8;color:#a16207;}
+  .kp-tag.mastered{background:#f0fdf4;color:#15803d;}
+  .kp-tag.excellent{background:#ecfdf5;color:#047857;}
+  .kp-last,.kp-conf{font-size:12px;color:var(--muted);}
+  .rec-list{margin:0;padding-left:20px;}
+  .rec-list li{margin:7px 0;}
+  .reports .rep{padding:10px 0;border-bottom:1px dashed var(--line);}
+  .reports .rep:last-child{border-bottom:none;}
+  .reports .rep a{color:var(--blue);text-decoration:none;font-weight:600;}
+  .reports .rep p{margin:4px 0 0;color:var(--muted);font-size:13px;}
+  .empty{color:var(--muted);font-size:13.5px;padding:12px 0;}
+  footer{margin-top:24px;color:#9ca3af;font-size:12px;text-align:center;}
+  .formula{font-size:12.5px;color:var(--muted);margin-top:10px;background:#f8fafc;border-radius:10px;padding:10px 14px;}
+  .quicklinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .quicklinks a{display:inline-block;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;box-shadow:var(--shadow);}
+  .quicklinks a:hover{border-color:#818cf8;color:#4338ca;}
+  .today-strip{display:none;margin-top:12px;padding:11px 16px;border-radius:14px;background:linear-gradient(90deg,#eef2ff,#f5f3ff);border:1px solid #dbe3ff;color:#3730a3;font-size:13px;line-height:1.6;}
+  .tt-today{margin:8px 0 10px;padding:10px 14px;border-radius:10px;background:#eef2ff;color:#3730a3;font-size:12.5px;line-height:1.6;}
+  .tt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;}
+  .tt-day{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff;}
+  .tt-day.today{border-color:#6366f1;box-shadow:0 0 0 2px #e0e7ff;}
+  .tt-day-h{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+  .tt-day-h b{font-size:14px;}
+  .tt-badge{font-size:10px;color:#4338ca;background:#eef2ff;border-radius:999px;padding:2px 7px;}
+  .tt-focus{font-size:11px;color:var(--muted);margin:3px 0 7px;}
+  .tt-block{padding:6px 0;border-top:1px dashed #eef2f7;}
+  .tt-time{font-size:10.5px;color:#6366f1;font-weight:600;}
+  .tt-subject{font-size:12px;font-weight:700;margin-top:1px;}
+  .tt-task{font-size:11.5px;color:#4b5563;line-height:1.5;}
+  /* 考研准备度 */
+  .readiness-head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;margin:8px 0 8px;}
+  .readiness-head .score b{font-size:44px;line-height:1;font-variant-numeric:tabular-nums;}
+  .readiness-head .score span{font-size:12.5px;color:var(--muted);margin-left:5px;}
+  .readiness-head .score em{font-style:normal;font-size:12.5px;background:#eef2ff;color:#4338ca;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:8px;}
+  .readiness-head .prob{margin-left:auto;text-align:right;}
+  .readiness-head .prob b{font-size:30px;color:#7c3aed;font-variant-numeric:tabular-nums;}
+  .readiness-head .prob span{display:block;font-size:12px;color:var(--muted);}
+  .rd-bar{position:relative;height:18px;border-radius:999px;background:#eef0f5;margin:10px 0 8px;}
+  .rd-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0ea5e9,#4f46e5);transition:width .4s;}
+  .rd-bar .rd-target{position:absolute;top:-5px;bottom:-5px;left:80%;width:2px;background:#f59e0b;}
+  .rd-meta{font-size:12.5px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
+  .rd-comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;}
+  .rd-comp{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;}
+  .rd-comp .top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);}
+  .rd-comp .top b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums;}
+  .rd-comp .mini{height:7px;border-radius:99px;background:#e8edf5;overflow:hidden;margin:7px 0 5px;}
+  .rd-comp .mini i{display:block;height:100%;border-radius:99px;}
+  .rd-comp .tip{font-size:11.5px;color:#94a3b8;}
+  /* 三年路线图 */
+  .rm-top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:10px 0 4px;}
+  .rm-metric b{font-size:26px;font-variant-numeric:tabular-nums;display:block;line-height:1.15;}
+  .rm-metric span{font-size:12px;color:var(--muted);}
+  .rm-target{margin-left:auto;text-align:right;font-size:12.5px;color:var(--muted);max-width:52%;}
+  .rm-target b{color:var(--ink);font-size:13.5px;}
+  .rm-current{background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:14px 16px;margin:10px 0 12px;}
+  .rm-current h3{margin:0 0 4px;font-size:15.5px;color:#3730a3;}
+  .rm-current .line{font-size:13.5px;margin:3px 0;}
+  .rm-sems{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:10px 0 4px;}
+  .rm-sem{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fcfcfd;font-size:12.5px;}
+  .rm-sem.current{background:#eef2ff;border-color:#818cf8;box-shadow:0 0 0 2px rgba(99,102,241,.12);}
+  .rm-sem.done{opacity:.62;}
+  .rm-sem .t{font-weight:700;font-size:13.5px;}
+  .rm-sem .d{color:var(--muted);font-size:11.5px;margin-top:2px;}
+  .rm-sem .f{color:#64748b;font-size:11.5px;margin-top:3px;line-height:1.45;}
+  .rm-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px;}
+  @media(max-width:820px){.rm-grid{grid-template-columns:1fr;}}
+  .rm-grid h3{font-size:14px;margin:0 0 8px;color:#334155;}
+  .rm-subject{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:9px;background:#fcfcfd;}
+  .rm-subject .t{font-weight:700;font-size:13.5px;}
+  .rm-subject .l{font-size:12.5px;color:#475569;margin-top:3px;}
+  .rm-ms{border-left:3px solid #e2e8f0;padding:4px 0 4px 11px;margin:8px 0;font-size:12.5px;}
+  .rm-ms.next{border-left-color:#4f46e5;background:#f5f7ff;border-radius:0 8px 8px 0;padding:8px 10px;}
+  .rm-ms.done{border-left-color:#22c55e;opacity:.65;}
+  .rm-ms .t{font-weight:700;font-size:13px;}
+  .rm-ms .d{color:var(--muted);font-size:11.5px;margin:2px 0;}
+  .rm-ms .c{color:#64748b;font-size:12px;line-height:1.5;}
+  .rm-targets{margin:6px 0 0;padding-left:20px;font-size:12.5px;color:#475569;}
+  .rm-targets li{margin:4px 0;line-height:1.55;}
+.quicklinks a#qlHomework,.quicklinks a[href="dashboard.html"]{display:none!important}</style>
+<style id="cloud-mobile-v3">
+@media (max-width:520px){
+  html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+  .wrap{width:100%!important;max-width:100%!important;padding:10px 8px 40px!important}
+  header.hero{display:block!important;padding:18px 14px!important;border-radius:16px!important}
+  header.hero h1{font-size:20px!important;line-height:1.35!important;max-width:100%!important;overflow-wrap:anywhere}
+  header.hero > *{max-width:100%!important;min-width:0!important}
+  .quicklinks{display:flex!important;flex-wrap:wrap!important;width:100%!important;gap:7px!important}
+  .quicklinks a{font-size:12px!important;padding:7px 10px!important;max-width:100%!important}
+  .kpis{grid-template-columns:1fr!important;gap:10px!important}
+  section.block,.card{width:100%!important;max-width:100%!important;padding:14px 12px!important;overflow-wrap:anywhere}
+  section.block h2{font-size:16px!important}
+  table{display:block;overflow-x:auto;max-width:100%}
+}
+</style></head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1 id="title">学习进度看板</h1>
+      <div class="sub" id="subtitle"></div>
+      <div class="sub" id="profileLine" style="margin-top:2px;opacity:.92"></div>
+    </div>
+    <div class="countdown" id="countdown">
+      <b id="daysLeft">--</b><span id="examLabel">距考试</span>
+    </div>
+  </header>
+
+  <div class="quicklinks" id="quicklinks">
+    <a href="/">☁ 云端首页</a>
+    <a id="qlHomework" href="records.html">📘 学习记录</a>
+    <a href="english.html">🇬🇧 英语小测</a>
+    <a href="compliance.html">🛡 合规打卡</a>
+    <a href="dashboard.html">📊 学习看板</a>
+    <a href="records.html">📊 提交记录</a>
+  </div>
+
+  <div class="today-strip" id="todayStrip"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="block" id="readinessBlock">
+    <h2>🎯 考研准备度（当前阶段估算）</h2>
+    <div class="sub" id="readinessSub"></div>
+    <div class="readiness-head">
+      <div class="score"><b id="readinessScore">--</b><span>/ 100</span><em id="readinessLevel">—</em></div>
+      <div class="prob"><b id="highScoreProb">--</b><span>高分概率参考（粗估）</span></div>
+    </div>
+    <div class="rd-bar"><i id="readinessBar" style="width:0%"></i><span class="rd-target" title="目标准备度 80"></span></div>
+    <div class="rd-meta" id="readinessMeta"></div>
+    <div class="rd-comps" id="readinessComps"></div>
+    <div class="formula" id="readinessNote"></div>
+  </section>
+
+  <section class="block" id="planBlock">
+    <h2>📅 学习进度规划 · 本周</h2>
+    <div class="sub" id="planSub"></div>
+    <div id="planBody" style="margin-top:6px"></div>
+  </section>
+
+  <section class="block" id="timetableBlock">
+    <h2>🗓 本周课程表</h2>
+    <div class="sub" id="ttSub"></div>
+    <div class="tt-today" id="ttToday"></div>
+    <div class="tt-grid" id="ttGrid"></div>
+    <div class="formula" id="ttNote"></div>
+  </section>
+
+  <section class="block" id="homeworkBlock">
+    <h2>📝 每周作业</h2>
+    <div class="sub" id="hwSub"></div>
+    <div id="hwList"></div>
+    <div class="formula" id="hwNote"></div>
+  </section>
+
+  <section class="block" id="roadmapBlock">
+    <h2>🎓 三年考研路线图</h2>
+    <div class="sub" id="rmSub"></div>
+    <div class="rm-top">
+      <div class="rm-metric"><b id="rmTimeline">--</b><span>时间进度</span></div>
+      <div class="rm-metric"><b id="rmMilestone">--</b><span>里程碑完成</span></div>
+      <div class="rm-metric"><b id="rmDays">--</b><span>距初试（天）</span></div>
+      <div class="rm-target" id="rmTarget"></div>
+    </div>
+    <div class="rd-bar"><i id="rmBar" style="width:0%"></i></div>
+    <div id="rmCurrent"></div>
+    <div class="rm-sems" id="rmSems"></div>
+    <div class="rm-grid">
+      <div>
+        <h3>考研四科 + 公安联考保底</h3>
+        <div id="rmSubjects"></div>
+      </div>
+      <div>
+        <h3>里程碑（按时间）</h3>
+        <div id="rmMilestones"></div>
+      </div>
+    </div>
+    <div class="formula" id="rmRules"></div>
+  </section>
+
+  <section class="block" id="extraBlock">
+    <h2>🧪 额外测试与竞赛</h2>
+    <div class="sub" id="extraSub"></div>
+    <div id="extraList"></div>
+    <div class="formula" id="extraNote"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="block">
+      <h2>📈 周测总分趋势</h2>
+      <div class="sub">每周测后自动更新；悬停可查看每周分数</div>
+      <canvas id="trend"></canvas>
+      <div class="legend">
+        <span><i style="background:#111827"></i>总分</span>
+        <span><i style="background:#4f7cff"></i>高数</span>
+        <span><i style="background:#f97316"></i>C语言</span>
+      </div>
+    </section>
+    <section class="block">
+      <h2>🎯 当前薄弱知识点</h2>
+      <div class="sub" id="weakSub"></div>
+      <div id="weakList"></div>
+    </section>
+  </div>
+
+  <section class="block">
+    <h2>📕 错题本（待重做）</h2>
+    <div class="sub" id="wrongSub"></div>
+    <div id="wrongList"></div>
+  </section>
+
+  <section class="block">
+    <h2>🧭 本周复习建议</h2>
+    <div class="sub">按「掌握度低 × 知识点权重 × 复习到期」排序，自动进入下次周测选题池</div>
+    <ul class="rec-list" id="recs"></ul>
+    <div class="formula" id="formula"></div>
+  </section>
+
+  <div id="subjects"></div>
+
+  <section class="block" id="complianceBlock">
+    <h2>🛡 技术+合规 每周打卡</h2>
+    <div class="sub" id="compSub"></div>
+    <div class="statusbar" style="margin:14px 0 8px;background:#eef0f5"><i id="compBar" style="background:#0ea5e9;width:0"></i></div>
+    <div class="statuslegend" id="compMeta" style="padding:0 0 6px"></div>
+    <div id="compList"></div>
+  </section>
+
+  <section class="block" id="englishBlock">
+    <h2>🇬🇧 英语（一）每周小测</h2>
+    <div class="sub" id="engSub"></div>
+    <div class="statusbar" style="margin:14px 0 8px;background:#eef0f5"><i id="engBar" style="background:#8b5cf6;width:0"></i></div>
+    <div class="statuslegend" id="engMeta" style="padding:0 0 6px"></div>
+    <div id="engList"></div>
+  </section>
+
+  <section class="block reports">
+    <h2>🗂 周报存档</h2>
+    <div class="sub">每次周测后生成 Markdown 周报，含逐题得分、掌握度变化与下周建议</div>
+    <div id="reports"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+const DATA = {"title": "学习进度看板 · 高数 & C语言", "profile_line": "中国人民公安大学 · 数据警务技术 · 大一（2026 级） ｜ 目标：985 网络空间安全专硕（11408） · 技术+合规（大数据安全技术 + 数据合规治理；AI 安全备选）", "compliance": {"total": 8, "completed": 1, "accuracy": 100.0, "next": {"id": "CMP-01", "title": "网络安全法：等级保护与关键信息基础设施"}, "schedule_text": "周三 20:30", "duration_min": 30, "recent": [{"module_id": "CMP-02", "title": "数据安全法：分类分级与数据安全审查", "date": "2026-12-09", "score": 100.0, "correct": 3, "total": 3}]}, "english": {"total": 3, "completed": 1, "avg_score": 100.0, "next": {"id": "EN-02", "title": "短语 + 阅读：考研高频短语", "mode": "phrase"}, "schedule_text": "周二 20:00", "duration_min": 20, "recent": [{"batch_id": "EN-02", "title": "短语 + 阅读：考研高频短语", "mode": "phrase", "date": "2026-12-09", "score": 100.0, "vocab_correct": 10, "reading_correct": 3, "vocab_total": 10, "reading_total": 3}]}, "wrongbook": {"pending": 3, "resolved": 0, "total": 3, "redo_attempts": 0, "redo_accuracy": null, "items": [{"qid": "C-CTRL-003", "subject": "c", "subject_short": "C语言程序设计", "kp": "CTRL-04", "kp_name": "嵌套循环与break/continue", "chapter": "第3章 控制结构", "attempts": 1, "redo_attempts": 0, "redo_correct": 0, "resolved": false, "date": "2026-11-21", "week": 1, "points": 12, "earned": 0, "loss": 12, "last_wrong_week": 1, "resolved_week": null, "error_tags": ["概念不清"], "error_advice": "用表格逐轮记录 i、j、s：i=1 时把 j=1..4 走完，再进 i=2、i=3。先做 2–3 道嵌套循环手算题，再回看本题。"}, {"qid": "C-TYPE-003", "subject": "c", "subject_short": "C语言程序设计", "kp": "TYPE-02", "kp_name": "运算符与表达式", "chapter": "第2章 数据类型与运算", "attempts": 1, "redo_attempts": 0, "redo_correct": 0, "resolved": false, "date": "2026-11-21", "week": 1, "points": 10, "earned": 0, "loss": 10, "last_wrong_week": 1, "resolved_week": null, "error_tags": ["审题失误"], "error_advice": "把自增自减、除号、运算符先抄到草稿上，再逐行标记变量值；读程序题重点核对符号，别只凭眼睛扫。"}, {"qid": "MATH-APP-002", "subject": "math", "subject_short": "高等数学", "kp": "APP-01", "kp_name": "单调性与极值", "chapter": "第三章 微分中值定理与导数应用", "attempts": 1, "redo_attempts": 0, "redo_correct": 0, "resolved": false, "date": "2026-11-21", "week": 1, "points": 12, "earned": 9, "loss": 3, "last_wrong_week": 1, "resolved_week": null, "error_tags": ["计算失误"], "error_advice": "极值要把驻点代回原函数 f(x)=x³−3x+1；你算的相当于 x³−3x，所以两个极值都小了 1。"}]}, "plan_week": {"week": 3, "label": "第3周", "date": "2026-12-12", "special": "weekly", "math_topic": "第五章 定积分：概念与性质、牛顿-莱布尼茨公式、换元与分部、反常积分、定积分应用", "c_topic": "函数与数组收尾（参数传递与递归、一维/二维数组、字符数组）", "math_chapters": ["M5"], "c_frontier": "C5", "note": "复习不定积分；C 语言进入指针（408 数据结构核心前置）。 截至12-08：不定积分已学完、刚进入定积分；W3先用15分钟回顾不定积分错题，再进入定积分。 C 语言本轮退回 C4/C5 收尾（函数、数组），不进入指针；指针放到 W4。", "exam_primary": "2026-12-31", "exam_alternate": "", "cadence": {"quiz": "周六 19:30（90 分钟，满分 100）", "english": "周二 20:00（30–35 分钟，15 短语 + 长阅读 5 题）", "compliance": "周三 20:30（40 分钟，8 道判断题）", "mock": "W5 期末全真模拟（120 分钟，满分 100）"}}, "generated_at": "2026-12-09 21:30", "exam_label": "期末考试", "exam_date": "2026-12-31", "days_left": 22, "exam_readiness": {"score": 25.3, "level": "打基础", "target": 80, "gap": 54.7, "high_score_probability": 1.1, "components": [{"key": "coverage", "name": "大纲覆盖", "value": 52.9, "hint": "已学 46 / 87 个知识点"}, {"key": "tested", "name": "已测覆盖", "value": 19.6, "hint": "已测 9 / 已学 46 个"}, {"key": "mastery", "name": "加权掌握度", "value": 74.4, "hint": "已测知识点按权重加权"}, {"key": "accuracy", "name": "近3次正确率", "value": 73.0, "hint": "最近 3 次周测按分值加权"}, {"key": "wrongbook", "name": "错题清理率", "value": 0.0, "hint": "已解决 0 / 错题 3"}], "formula": "准备度 = 100 × 大纲覆盖^0.6 × (0.35+0.65×已测覆盖) × (0.5+0.5×掌握度) × (0.6+0.4×近期正确率)（各分项按 0–1 计）。", "caveat": "高分概率 = logistic(准备度，中心 70)，是按学习数据做的趋势粗估，不是统计预测；当前只基于高数+C语言周测，线代/概率/408其余/英语/政治尚未纳入。"}, "roadmap": {"title": "三年考研路线图", "target_program": "985 网络空间安全专硕（11408）", "direction": "技术+合规：大数据安全技术 + 数据合规治理（AI 安全备选）", "target_exam_date": "2029-12-22", "target_exam_note": "按 2029 年 12 月全国硕士研究生招生考试预估；正式日期以教育部公告为准。", "days_to_exam": 1109, "timeline_pct": 8.2, "milestone_pct": 0.0, "milestones_done": 0, "milestones_total": 10, "current": {"id": "Y1S1", "name": "大一上", "start": "2026-09-01", "end": "2027-01-15", "focus": "适应大学节奏；高数上册、C 语言基础、英语词汇；建立周测+每周复盘习惯", "hours": "10–12 小时/周（有效学习）", "next": "高数下册、线性代数、数据结构入门（2027 春）", "subject_notes": "数学一：高数上册；408：C 语言基础；英语：四级词汇；政治：暂不开始"}, "next_milestone": {"id": "M1", "date": "2026-12-31", "title": "大一上期末达标 + 周测基线", "criteria": "高数/C 期末不挂科；完成第 1–3 周周测；建立每周复盘习惯（错题+错因+下周调整）", "category": "阶段", "done": false}, "semesters": [{"id": "Y1S1", "name": "大一上", "start": "2026-09-01", "end": "2027-01-15", "focus": "适应大学节奏；高数上册、C 语言基础、英语词汇；建立周测+每周复盘习惯", "hours": "10–12 小时/周（有效学习）", "next": "高数下册、线性代数、数据结构入门（2027 春）", "subject_notes": "数学一：高数上册；408：C 语言基础；英语：四级词汇；政治：暂不开始", "constraint": "", "weekly_targets": [], "status": "current", "index": 0}, {"id": "Y1WIN", "name": "大一寒假（弹性周任务）", "start": "2027-01-16", "end": "2027-02-28", "focus": "不排每日固定时刻，按周交付（高数上册查漏、高数下册预习、英语词汇/四级、C 基础与数据结构入门）；最晚 3 月 1 日返校，按 7 周弹性安排；春节周可只做保底", "hours": "12–18 小时/周（弹性；最低保底 6–8 小时/周，春节周可只做保底）", "next": "大一下：高数下册 + 线性代数 + 数据结构开课", "subject_notes": "数学一：高数上册错题+下册预习；408：C 基础/数据结构概念；英语：词汇+四级真题；政治：不开始", "constraint": "寒假较长但突发事情多：只要求每周完成清单，不设每日固定任务；完不成可顺延到下周，保底优先级=英语词汇 > 高数错题 > C/408；最早 3 月 1 日返校。", "weekly_targets": [{"week": 1, "period": "01-16 ~ 01-22", "tasks": ["期末复盘：把第 1–3 周周测错题清账", "高数上册薄弱章 1 个专题（极限/导数/中值定理三选一）", "英语词汇累计 100 个", "C 语言基础题 10 道（数组/函数）"]}, {"week": 2, "period": "01-23 ~ 01-29", "tasks": ["高数上册综合卷 1 套（限时 90 分钟）", "英语阅读 3 篇 + 词汇累计 100 个", "C 编程题 2 道", "整理错题本 1 次"]}, {"week": 3, "period": "01-30 ~ 02-05", "tasks": ["高数下册第一章预习（向量代数/空间解析几何）", "英语词汇累计 100 个", "C 数据结构入门：数组/链表概念 + 2 道小题"]}, {"week": 4, "period": "02-06 ~ 02-12（春节）", "tasks": ["保底即可：英语词汇累计 100 个", "错题回顾 1 次", "不安排新章节"]}, {"week": 5, "period": "02-13 ~ 02-19", "tasks": ["高数下册第一章预习收尾 + 1 套综合卷", "英语四级真题 1 套", "整理下学期计划（含数据结构）"]}, {"week": 6, "period": "02-20 ~ 02-26", "tasks": ["高数下册第二章预习（按教材目录，抓概念与例题）", "英语词汇累计 100 + 四级真题 1 套", "数据结构：链表/栈队列概念 + 2 道小题", "错题本回顾 1 次"]}, {"week": 7, "period": "02-27 ~ 03-01（返校前）", "tasks": ["开学收心：检查课表/教材，确认数据结构开课时间", "高数下册预习小结 1 次（不追新章节）", "英语词汇累计 100", "把周测/学习计划与新学期对齐"]}], "status": "upcoming", "index": 1}, {"id": "Y1S2", "name": "大一下", "start": "2027-03-01", "end": "2027-07-10", "focus": "高数下册 + 线性代数；数据结构开课；CET-4；英语词汇每日积累；暑假不排 SQL 项目，可轻量用 Python 做数据处理（为数据挖掘预热，可选）", "hours": "12–15 小时/周", "next": "概率论、数据结构、计算机组成原理；CET-6", "subject_notes": "数学一：高数下册+线代；408：数据结构；英语：四级/六级词汇；政治：不开始；数据库：大二下校内开课，不在大一下/暑假自学", "constraint": "", "weekly_targets": [], "status": "upcoming", "index": 2}, {"id": "Y2S1", "name": "大二上", "start": "2027-09-01", "end": "2028-01-15", "focus": "计算机组成原理；校课 Python/MATLAB/最优化；CET-6；数学基础一轮收尾", "hours": "15 小时/周", "next": "操作系统、计算机网络、408 四门第一轮", "subject_notes": "数学一：高数/线代复习（概率论预计大二下开课，暂不自学）；408：数据结构+组成原理；英语：六级；政治：不开始；校课：Python、MATLAB、最优化（为数据挖掘/建模打底）", "constraint": "", "weekly_targets": [], "status": "upcoming", "index": 3}, {"id": "Y2S2", "name": "大二下", "start": "2028-02-20", "end": "2028-07-10", "focus": "概率论（校课，预计大二下）、操作系统、计算机网络；408 四门第一轮完成；数学基础一轮；校课：数据库原理、数学建模与应用、数据挖掘技术；启动竞赛/项目；数学强化起步（为实习学期腾时间）", "hours": "18 小时/周", "next": "数学强化、408 第二轮、英语真题、确定目标院校范围", "subject_notes": "数学一：概率论（校课）+基础一轮+强化起步；408：OS+网络；英语：六级/真题起步；政治：不开始；校课：数据库原理（认真做实验/SQL）、数学建模（MATLAB/Python）、数据挖掘（Python/pandas/sklearn），课程项目可转复试素材。大二下课程很重，OS/网络需提前到寒假/大二上启动一门，另一门放暑假收尾", "constraint": "", "weekly_targets": [], "status": "upcoming", "index": 4}, {"id": "Y2SUM", "name": "大二暑假（强化窗口）", "start": "2028-07-11", "end": "2028-08-31", "focus": "不排每日固定时刻，按周交付：数学强化主体（高数/线代/概率）、408 第二轮、英语真题；开学前留收心周", "hours": "20–25 小时/周（弹性；最低保底 12–15 小时/周）", "next": "大三上实习期保底推进（碎片化）", "subject_notes": "数学一：强化主体；408：第二轮起步；英语：真题；政治：不开始", "constraint": "暑假可能有旅行/家庭安排：只要求每周清单完成，不设每日固定任务；完不成可顺延到下周，保底优先数学强化 > 408 > 英语真题。", "weekly_targets": [{"week": 1, "period": "07-11 ~ 07-17", "tasks": ["数学强化：函数极限/连续 + 一元微分学", "408 第二轮：数据结构（线性表/树）", "英语真题 1 套"]}, {"week": 2, "period": "07-18 ~ 07-24", "tasks": ["数学强化：一元积分学 + 中值定理", "线代：行列式/矩阵", "408 第二轮：组成原理", "英语真题 1 套"]}, {"week": 3, "period": "07-25 ~ 07-31", "tasks": ["数学强化：多元函数微分/重积分（数一）", "线代：向量/线性方程组", "408 第二轮：操作系统", "英语真题 1 套"]}, {"week": 4, "period": "08-01 ~ 08-07", "tasks": ["数学强化：微分方程/无穷级数", "概率：随机事件/一维随机变量", "408 第二轮：计算机网络", "英语真题 1 套"]}, {"week": 5, "period": "08-08 ~ 08-14", "tasks": ["数学强化综合卷 2 套", "408 真题选择题 1 套", "英语真题 1 套", "错题回顾 1 次"]}, {"week": 6, "period": "08-15 ~ 08-21", "tasks": ["线代/概率强化收尾", "408 第二轮收尾", "数学/408 薄弱专题 1 个", "英语真题 1 套"]}, {"week": 7, "period": "08-22 ~ 08-28", "tasks": ["暑期总复盘：数学综合卷 2 套", "408 真题 1 套", "英语真题 1 套", "整理错题与开学计划"]}, {"week": 8, "period": "08-29 ~ 08-31（收心）", "tasks": ["开学收心：课表/教材/计划", "不安排新章节", "把周测与学习计划对齐"]}], "status": "upcoming", "index": 5}, {"id": "Y3S1", "name": "大三上（实习）", "start": "2028-09-01", "end": "2029-01-15", "focus": "整学期学校统一实习（大概率与数据警务专业相关）；数学强化收尾、408 第二轮碎片推进、英语真题、择校调研；把实习做成脱敏的复试素材", "hours": "10–12 小时/周（实习期：工作日 1–1.5h + 周末 6–8h）", "next": "大三下：真题二轮、政治起步、全真模拟", "subject_notes": "数学一：强化收尾/弱项；408：第二轮 50–70%；英语：真题；政治：暂不开始；实习：脱敏周记/流程认知，作为复试素材", "constraint": "学校统一安排实习，大概率与专业相关；工作日时间有限，不安排新大块内容；注意保密纪律，实习记录只保留脱敏、可公开部分。", "weekly_targets": [], "status": "upcoming", "index": 6}, {"id": "Y3WIN", "name": "大三寒假（实习后补进度）", "start": "2029-01-16", "end": "2029-02-19", "focus": "不排每日固定时刻，按周交付：408 第二轮收尾、数学真题起步、英语真题、实习素材整理；春节周只做保底", "hours": "20–25 小时/周（弹性；最低保底 10–12 小时/周，春节周可只做保底）", "next": "大三下：真题二轮、政治基础、全真模拟", "subject_notes": "数学一：真题起步/强化收尾；408：第二轮收尾；英语：真题；政治：可开始基础", "constraint": "实习后寒假可能春节/走亲访友：只要求每周清单完成，不设每日固定任务；完不成可顺延到下周，保底优先英语词汇 > 数学/408 错题 > 实习素材。", "weekly_targets": [{"week": 1, "period": "01-16 ~ 01-22", "tasks": ["408 第二轮收尾（OS/网络）", "数学真题：高数 1 套", "英语真题 1 套", "实习脱敏素材整理"]}, {"week": 2, "period": "01-23 ~ 01-29", "tasks": ["408 真题第一轮：数据结构/组成原理", "数学真题：线代/概率 1 套", "英语真题 1 套", "错题回顾 1 次"]}, {"week": 3, "period": "01-30 ~ 02-05", "tasks": ["数学真题综合 2 套", "408 真题/选择题 1 套", "英语真题 1 套"]}, {"week": 4, "period": "02-06 ~ 02-12", "tasks": ["数学/408 错题回炉", "英语真题 1 套", "实习/复试素材整理", "开学准备"]}, {"week": 5, "period": "02-13 ~ 02-19（春节）", "tasks": ["保底：英语词汇累计 100", "错题回顾 1 次", "实习素材整理；不安排新章节"]}], "status": "upcoming", "index": 7}, {"id": "Y3S2", "name": "大三下", "start": "2029-02-20", "end": "2029-07-10", "focus": "数学/408/英语真题二轮（寒假已补齐 408 第二轮）；政治基础；全真模拟 5 套；复试与实习素材整理；公安联考轻量启动（行测 2h/周 + 申论 1 篇/2 周）", "hours": "20–25 小时/周（含联考轻量 2–3h）", "next": "大四上冲刺：政治强化、模拟 8+ 套、报名确认、初试", "subject_notes": "数学一：真题二轮；408：真题二轮；英语：真题二轮；政治：基础；公安联考：行测/申论轻量，不追高分", "constraint": "", "weekly_targets": [], "status": "upcoming", "index": 8}, {"id": "Y4S1", "name": "大四上（冲刺）", "start": "2029-09-01", "end": "2029-12-21", "focus": "考研冲刺：数学/408/英语查漏补缺；政治强化背诵；全真模拟 8+ 套；报名与初试；行测/申论每周 1–1.5h 保持题感；考研后 3–4 周集中冲刺公安联考", "hours": "25–30 小时/周（考研为主；联考题感 1–1.5h/周）", "next": "初试（2029-12-22）→ 复试准备", "subject_notes": "考研四科全真模拟；政治背诵；英语作文模板；408/数学错题回炉；联考行测套题+申论模板（考研后进行）", "constraint": "", "weekly_targets": [], "status": "upcoming", "index": 9}, {"id": "Y4S2", "name": "复试", "start": "2030-01-01", "end": "2030-04-30", "focus": "复试英语口语、专业基础、项目/科研陈述；关注调剂信息（如需）", "hours": "按复试要求", "next": "录取 / 备选方案（公安联考、调剂）", "subject_notes": "复试为主，不铺新知识", "constraint": "", "weekly_targets": [], "status": "upcoming", "index": 10}], "milestones": [{"id": "M1", "date": "2026-12-31", "title": "大一上期末达标 + 周测基线", "criteria": "高数/C 期末不挂科；完成第 1–3 周周测；建立每周复盘习惯（错题+错因+下周调整）", "category": "阶段", "done": false}, {"id": "M1B", "date": "2027-03-01", "title": "大一寒假按周交付完成", "criteria": "7 周中至少完成 5 周的清单（春节周可只做保底）；高数上册错题清账、下册第一/二章预习、英语词汇累计 600+、C 基础/数据结构入门；返校前完成开学准备", "category": "阶段", "done": false}, {"id": "M2", "date": "2027-06-30", "title": "高数下册 + 线代完成，CET-4 通过", "criteria": "高数下册、线性代数基础完成；CET-4 通过；数据结构入门；周测覆盖线代/数据结构题型", "category": "阶段", "done": false}, {"id": "M3", "date": "2027-12-31", "title": "概率论完成，408 两门学完", "criteria": "概率论基础完成；数据结构+计算机组成原理学完；CET-6 尝试；数学基础一轮进度过半", "category": "阶段", "done": false}, {"id": "M4", "date": "2028-06-30", "title": "408 四门第一轮完成 + 数学基础一轮", "criteria": "数据结构/OS/网络/组成原理第一轮完成；数学一基础一轮；至少 1 项竞赛或项目", "category": "阶段", "done": false}, {"id": "M5", "date": "2028-12-31", "title": "数学强化 + 408 第二轮 + 择校清单", "criteria": "数学强化完成（实习期收尾）；408 第二轮完成 50–70%；英语一真题第一轮；确定 3–5 所目标院校；实习脱敏素材初步整理", "category": "阶段", "done": false}, {"id": "M6", "date": "2029-06-30", "title": "真题二轮 + 政治起步 + 模拟 5 套", "criteria": "寒假补齐 408 第二轮；数学/408/英语真题二轮；政治基础；全真模拟 5 套；公安联考轻量启动（行测/申论）；复试项目启动", "category": "阶段", "done": false}, {"id": "M7", "date": "2029-09-30", "title": "报名确认 + 政治强化 + 模拟 8 套", "criteria": "正式报名与信息确认（含联考报名信息）；政治强化；全真模拟 8 套以上；目标院校最终确定；行测/申论保持题感", "category": "阶段", "done": false}, {"id": "M8", "date": "2029-12-22", "title": "初试", "criteria": "总分 360+（数学一 120+ / 408 110+ / 英语一 70+ / 政治 70+，具体按目标院校线调整）", "category": "考试", "done": false}, {"id": "M9", "date": "2030-04-30", "title": "复试通过", "criteria": "复试英语口语、专业基础、项目/科研陈述通过；如需要则完成调剂", "category": "考试", "done": false}], "subjects": [{"id": "math", "name": "数学一", "now": "高数上册已学；周测诊断 50/55", "next": "高数下册 + 线代（2027 春）→ 概率（2027 秋）", "goal": "基础一轮 → 强化 → 真题两轮，目标 120+"}, {"id": "cs408", "name": "408", "now": "C 语言基础（周测 23/45，需加强读程序与概念）", "next": "数据结构（2027 春）→ 组成原理 → OS → 网络", "goal": "四门第一轮 + 真题两轮，目标 110+"}, {"id": "english", "name": "英语一", "now": "考研词汇 + 每周 20 分钟小测（阅读/词汇）", "next": "CET-4/6；2028 起英语一真题与写作", "goal": "阅读稳定 + 作文模板，目标 70+"}, {"id": "politics", "name": "政治", "now": "暂未开始", "next": "大三下（2029 春）基础，大四上强化背诵", "goal": "选择题 + 主观题模板，目标 70+"}, {"id": "gongan", "name": "公安联考（行测/申论）", "now": "暂未开始（考研主攻期）", "next": "大三下轻量启动：行测 2h/周 + 申论 1 篇/2 周；大四上保持题感", "goal": "考研后 3–4 周集中冲刺；联考作为保底，不追高分"}], "rules": ["每周至少 5 天有有效学习记录；周测不是学习本身，做完必须复盘。", "学期内按日节奏，寒暑假按周交付：只要求每周清单完成，不排每日固定时刻；突发情况允许把当周任务顺延到下周，保底优先英语词汇 > 高数错题 > C/408。", "期末/学校课程优先保证不挂科；绩点、竞赛/项目对复试和保研都有用。", "额外测试/竞赛（如网络特警队选拔及后续学科领域测试）走实践线：测试前 1 周可暂停/顺延周测，测试后 30 分钟复盘并记录到 额外测试.json；它不替代考研主线，但可沉淀复试素材。", "数据库/MySQL：新生赛 0/33 暴露实操短板；大一下不排固定任务，避免挤占数学/C/数据结构；大一暑假用 2–3 周项目集中补 SQL，大二起按需低频，不作为周测主线。", "双轨主次：考研（985 网安 11408）主攻，公安联考保底；大三下起行测/申论每周 2–3h 轻量，大四上只保持题感，考研结束后 3–4 周集中冲刺；考研进度落后时先暂停联考。", "公安联考资格已确认（数据警务技术属公安技术类）；重点跟踪公告、报名、体测、公安专业科目与政审节点。", "寒暑假是补齐线代/概率/408 的窗口，每周有效学习 20–25 小时。", "大三上整学期实习：暑期必须完成数学强化主体；实习期只做碎片化维持（少量多次），周末集中补进度。", "实习（学校统一安排）优先服从纪律与保密要求；只把脱敏、可公开的流程/方法/合规认知写进复试素材；实习强度大时降为 6–8 小时/周保底。", "每学期末校准一次：目标院校、薄弱科目、时间分配；不要三年只盯一所学校。", "公安联考作为保底选项，大三下前完成信息了解，不占用考研主线时间。", "每 4 周设一个减负周（只做错题 + 英语轻量），避免长期疲劳。"], "updated": "2026-11-27"}, "extra_tests": {"title": "额外测试与竞赛", "note": "独立于每周高数+C 周测；用于网络特警队选拔、学科竞赛、其他领域测试。测试前 1 周可暂停或顺延周测；测试后 30 分钟复盘并记录。长期看它是实践线，不挤占考研主线。", "tests": [{"id": "NST-2026", "name": "网络特警队新生赛（复盘）", "date": "2026-11-28", "date_note": "2026-11-28/29 周末，具体时间以通知为准", "type": "选拔测试", "scope": "网络基础、信息安全、逻辑/数据分析等（以通知为准）", "importance": "高", "affects_quiz": true, "note": "2026-12-01 复盘：总分 51；MySQL 实操 0/33，暴露 SQL 短板。分数只作基线，不作长期评价；后续按周补 SQL。", "status": "done", "score": 51.0, "result": "新生赛复盘：总分 51；MySQL 实操 0/33，SQL 优先补强", "record_date": "2026-12-01"}], "upcoming": [], "upcoming_count": 0, "done_count": 1}, "homework": {"week": 1, "date": "2026-12-07", "dir": "第01周-2026-12-07", "required": 3, "completed": 0, "assignments": [{"id": "A", "done": false, "score": null, "math_count": 5, "c_count": 1, "review_count": 0}, {"id": "B", "done": false, "score": null, "math_count": 5, "c_count": 1, "review_count": 0}, {"id": "C", "done": false, "score": null, "math_count": 5, "c_count": 1, "review_count": 0}], "note": "每份 5 道高数 + 1 道 C 情景编程；2026-12-21 起每周约 5 道错题复习；周一至周五任选三天完成。", "pdf": "移动端/打印版/Homework_第01周-2026-12-07.pdf", "md": "作业/第01周-2026-12-07/作业.md"}, "timetable": {"meta": {"title": "本周课程表", "updated": "2026-12-08", "note": "不标具体时刻：当天按第1、2、3段顺序，在空闲时间开始即可；固定任务按系统提醒。", "daily_word_app": "每天 15 分钟手机 App 背单词，不占下表。", "homework_note": "每周 3 份作业，周一至周五任选 3 天完成；建议放在当天高数/C 块之后，不另起炉灶。"}, "days": [{"day": 1, "name": "周一", "focus": "高数概念 + C 指针起步", "blocks": [{"order": "热身", "duration": "约15分钟", "subject": "高数复习", "task": "先回顾不定积分错题（3道），再进入定积分", "type": "transition"}, {"order": "第1段", "duration": "约60分钟", "subject": "高数", "topic_index": 0, "activity": "例题 + 课后题", "type": "math", "task": "概念与性质：例题 + 课后题"}, {"order": "第2段", "duration": "约50分钟", "subject": "C语言", "topic_index": 0, "activity": "教材例题 + 读程序", "type": "c", "task": "参数传递与递归：教材例题 + 读程序"}, {"order": "第3段", "duration": "约20分钟", "subject": "英语", "task": "短语复习 / 单词 App", "type": "english"}]}, {"day": 2, "name": "周二", "focus": "C 指针与数组 + 英语小测", "blocks": [{"order": "第1段", "duration": "约50分钟", "subject": "C语言", "topic_index": 1, "activity": "编程 + 调试", "type": "c", "task": "一维/二维数组：编程 + 调试"}, {"order": "第2段", "duration": "约20分钟", "subject": "英语", "task": "本周小测（固定时段，约20分钟）", "type": "english"}, {"order": "第3段", "duration": "约50分钟", "subject": "高数", "topic_index": 1, "activity": "计算题", "type": "math", "task": "牛顿-莱布尼茨公式：计算题"}, {"order": "第4段", "duration": "约10分钟", "subject": "复盘", "task": "记下今天卡住的点", "type": "review"}]}, {"day": 3, "name": "周三", "focus": "高数换元/分部 + 合规", "blocks": [{"order": "第1段", "duration": "约60分钟", "subject": "高数", "type": "math", "task": "定积分概念与性质 + 牛顿-莱布尼茨公式：例题 + 计算"}, {"order": "第2段", "duration": "约30分钟", "subject": "合规", "task": "技术+合规打卡（固定时段，约30分钟）", "type": "compliance"}, {"order": "第3段", "duration": "约25分钟", "subject": "C语言", "type": "c", "task": "函数参数与递归：教材例题 + 读程序"}]}, {"day": 4, "name": "周四", "focus": "C 指针综合 + 高数反常积分", "blocks": [{"order": "第1段", "duration": "约60分钟", "subject": "C语言", "type": "c", "task": "一维/二维数组：编程 + 调试"}, {"order": "第2段", "duration": "约50分钟", "subject": "高数", "type": "math", "task": "换元与分部 + 反常积分：例题 + 计算"}, {"order": "第3段", "duration": "约20分钟", "subject": "英语", "task": "短语复习 / 单词 App", "type": "english"}]}, {"day": 5, "name": "周五", "focus": "定积分应用 + 指针复盘", "blocks": [{"order": "第1段", "duration": "约60分钟", "subject": "高数", "type": "math", "task": "定积分应用 + 本周错题：综合题"}, {"order": "第2段", "duration": "约50分钟", "subject": "C语言", "type": "c", "task": "字符数组/函数数组综合：编程 + 错题"}, {"order": "第3段", "duration": "约20分钟", "subject": "作业", "task": "检查本周作业 / 补缺", "type": "homework"}]}, {"day": 6, "name": "周六", "focus": "周测 + 复盘", "blocks": [{"order": "第1段", "duration": "90分钟", "subject": "周测", "task": "本周周测（固定时段，90分钟）", "type": "quiz"}, {"order": "第2段", "duration": "约30分钟", "subject": "复盘", "task": "对答案 / 记录错题", "type": "review"}]}, {"day": 7, "name": "周日", "focus": "补作业 + 下周预习 + 备份", "blocks": [{"order": "第1段", "duration": "约60分钟", "subject": "作业", "task": "补本周作业 / 错题", "type": "homework"}, {"order": "第2段", "duration": "约30分钟", "subject": "预习", "task": "浏览 W4：微分方程、C 指针/字符串/结构体，标出不懂的点", "type": "preview"}, {"order": "第3段", "duration": "固定", "subject": "备份", "task": "系统自动备份（固定）", "type": "backup"}]}], "week_label": "第3周", "week_date": "2026-12-12", "week_range": "12-07～12-13"}, "weak_top_n": 8, "kpis": {"latest_total": 73, "latest_week": 1, "latest_date": "2026-11-21", "delta_total": null, "avg_mastery": 74.4, "tested_kps": 9, "learned_kps": 46, "total_kps": 87, "weak_count": 2, "wrong_pending": 3, "quiz_count": 1, "last_update": "2026-12-09 21:30"}, "subjects": [{"id": "math", "name": "高等数学", "short": "高数", "avg_mastery": 91.8, "tested": 5, "total": 57, "learned": 29, "learning": 5, "not_started": 28, "chapters": [{"id": "M1", "name": "第一章 函数与极限", "mastery": 100.0, "kps": [{"id": "FUNC-01", "name": "函数概念与性质", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "LIM-01", "name": "数列极限的定义与性质", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "LIM-02", "name": "函数极限的定义与性质", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "LIM-03", "name": "无穷小与无穷大、极限运算法则", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "LIM-04", "name": "极限存在准则与两个重要极限", "weight": 3, "status": "learned", "mastery": 100.0, "label": "精通", "evidence": 1, "confidence": 0.25}, {"id": "LIM-05", "name": "无穷小的比较", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "CON-01", "name": "函数的连续性与间断点分类", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "CON-02", "name": "闭区间上连续函数的性质", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "M2", "name": "第二章 导数与微分", "mastery": 100.0, "kps": [{"id": "DER-01", "name": "导数概念与几何意义", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DER-02", "name": "求导法则与基本公式", "weight": 3, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DER-03", "name": "高阶导数", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DER-04", "name": "隐函数与参数方程求导", "weight": 3, "status": "learned", "mastery": 100.0, "label": "精通", "evidence": 1, "confidence": 0.25}, {"id": "DER-05", "name": "微分及其应用", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "M3", "name": "第三章 微分中值定理与导数应用", "mastery": 85.6, "kps": [{"id": "MVT-01", "name": "微分中值定理（罗尔/拉格朗日/柯西）", "weight": 3, "status": "learned", "mastery": 86.7, "label": "已掌握", "evidence": 1, "confidence": 0.25}, {"id": "MVT-02", "name": "洛必达法则", "weight": 3, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "MVT-03", "name": "泰勒公式", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "APP-01", "name": "单调性与极值", "weight": 3, "status": "learned", "mastery": 75.0, "label": "已掌握", "evidence": 1, "confidence": 0.25}, {"id": "APP-02", "name": "凹凸性与拐点", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "APP-03", "name": "渐近线与函数作图", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "APP-04", "name": "最值问题与导数应用建模", "weight": 2, "status": "learned", "mastery": 100.0, "label": "精通", "evidence": 1, "confidence": 0.25}]}, {"id": "M4", "name": "第四章 不定积分", "mastery": null, "kps": [{"id": "INT-01", "name": "原函数与不定积分的概念", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "INT-02", "name": "换元积分法", "weight": 3, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "INT-03", "name": "分部积分法", "weight": 3, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "INT-04", "name": "有理函数积分", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "M5", "name": "第五章 定积分", "mastery": null, "kps": [{"id": "DEF-01", "name": "定积分的概念与性质", "weight": 2, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DEF-02", "name": "微积分基本定理与牛顿-莱布尼茨公式", "weight": 3, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DEF-03", "name": "定积分的换元法与分部积分法", "weight": 3, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DEF-04", "name": "反常积分", "weight": 2, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DEF-05", "name": "定积分的应用（面积/体积/弧长）", "weight": 2, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "M6", "name": "第六章 微分方程", "mastery": null, "kps": [{"id": "ODE-01", "name": "微分方程的基本概念", "weight": 1, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "ODE-02", "name": "可分离变量方程", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "ODE-03", "name": "齐次方程", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "ODE-04", "name": "一阶线性微分方程", "weight": 3, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "ODE-05", "name": "可降阶的高阶方程", "weight": 1, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "ODE-06", "name": "二阶常系数线性微分方程", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "M6G", "name": "向量代数与空间解析几何（数学一）", "mastery": null, "kps": [{"id": "VEC-01", "name": "向量代数（数量积、向量积、混合积）", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "VEC-02", "name": "平面与直线方程", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "VEC-03", "name": "曲面与空间曲线（常见二次曲面）", "weight": 1, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "M7", "name": "第七章 多元函数微分学", "mastery": null, "kps": [{"id": "MUL-01", "name": "多元函数的概念、极限与连续", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "MUL-02", "name": "偏导数与全微分", "weight": 3, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "MUL-03", "name": "多元复合函数与隐函数求导", "weight": 3, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "MUL-04", "name": "多元函数极值与最值", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "MUL-05", "name": "方向导数与梯度", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "M8", "name": "第八章 重积分", "mastery": null, "kps": [{"id": "DBL-01", "name": "二重积分的概念与性质", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DBL-02", "name": "二重积分的计算（直角坐标）", "weight": 3, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DBL-03", "name": "二重积分的计算（极坐标）", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DBL-04", "name": "三重积分", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "DBL-05", "name": "重积分的应用", "weight": 1, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "M9", "name": "第九章 曲线积分与曲面积分", "mastery": null, "kps": [{"id": "LIN-01", "name": "第一类曲线积分", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "LIN-02", "name": "第二类曲线积分与格林公式", "weight": 3, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "LIN-03", "name": "第一类曲面积分", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "LIN-04", "name": "第二类曲面积分与高斯/斯托克斯公式", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "M10", "name": "第十章 无穷级数", "mastery": null, "kps": [{"id": "SER-01", "name": "常数项级数的概念与性质", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "SER-02", "name": "正项级数审敛法", "weight": 3, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "SER-03", "name": "交错级数与绝对收敛", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "SER-04", "name": "幂级数", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "SER-05", "name": "傅里叶级数", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}]}, {"id": "c", "name": "C语言程序设计", "short": "C语言", "avg_mastery": 50.0, "tested": 4, "total": 30, "learned": 17, "learning": 6, "not_started": 13, "chapters": [{"id": "C1", "name": "第1章 程序设计与C语言", "mastery": 100.0, "kps": [{"id": "BAS-01", "name": "C程序结构与编译链接过程", "weight": 2, "status": "learned", "mastery": 100.0, "label": "精通", "evidence": 1, "confidence": 0.25}, {"id": "BAS-02", "name": "基本输入输出（printf/scanf）", "weight": 3, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "C2", "name": "第2章 数据类型与运算", "mastery": 0.0, "kps": [{"id": "TYPE-01", "name": "基本数据类型与常量变量", "weight": 3, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "TYPE-02", "name": "运算符与表达式", "weight": 3, "status": "learned", "mastery": 0.0, "label": "薄弱", "evidence": 1, "confidence": 0.25}, {"id": "TYPE-03", "name": "类型转换与运算符优先级", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "TYPE-04", "name": "位运算", "weight": 2, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "C3", "name": "第3章 控制结构", "mastery": 60.0, "kps": [{"id": "CTRL-01", "name": "顺序结构与语句块", "weight": 1, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "CTRL-02", "name": "选择结构（if/switch）", "weight": 3, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "CTRL-03", "name": "循环结构（while/for/do-while）", "weight": 3, "status": "learned", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "CTRL-04", "name": "嵌套循环与break/continue", "weight": 2, "status": "learned", "mastery": 0.0, "label": "薄弱", "evidence": 1, "confidence": 0.25}, {"id": "CTRL-05", "name": "典型算法（穷举/递推/累加累乘）", "weight": 3, "status": "learned", "mastery": 100.0, "label": "精通", "evidence": 1, "confidence": 0.25}]}, {"id": "C4", "name": "第4章 函数", "mastery": null, "kps": [{"id": "CFUN-01", "name": "函数的定义、调用与参数传递", "weight": 3, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "CFUN-02", "name": "变量作用域与存储类别", "weight": 2, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "CFUN-03", "name": "递归", "weight": 2, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "C5", "name": "第5章 数组", "mastery": null, "kps": [{"id": "ARR-01", "name": "一维数组", "weight": 3, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "ARR-02", "name": "二维数组", "weight": 2, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "ARR-03", "name": "字符数组与字符串", "weight": 3, "status": "learning", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "C6", "name": "第6章 指针", "mastery": null, "kps": [{"id": "PTR-01", "name": "指针的概念与运算", "weight": 3, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "PTR-02", "name": "指针与数组", "weight": 3, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "PTR-03", "name": "指针与函数", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "PTR-04", "name": "指针与字符串、多级指针", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "C7", "name": "第7章 字符串处理", "mastery": null, "kps": [{"id": "STR-01", "name": "常用字符串函数及其实现", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "C8", "name": "第8章 结构体与共用体", "mastery": null, "kps": [{"id": "STU-01", "name": "结构体的定义与使用", "weight": 3, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "STU-02", "name": "结构体数组与指针", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "STU-03", "name": "共用体、枚举与 typedef", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "C9", "name": "第9章 链表与动态内存", "mastery": null, "kps": [{"id": "MEM-01", "name": "动态内存管理", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "LST-01", "name": "单向链表", "weight": 3, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "C10", "name": "第10章 文件", "mastery": null, "kps": [{"id": "FILE-01", "name": "文件操作", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}, {"id": "C11", "name": "第11章 预处理与工程组织", "mastery": null, "kps": [{"id": "PRE-01", "name": "宏定义与条件编译", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}, {"id": "PRE-02", "name": "多文件与头文件", "weight": 2, "status": "not_started", "mastery": null, "label": "未测", "evidence": 0, "confidence": 0.0}]}]}], "weeks": [{"week": 1, "date": "2026-11-21", "title": "第01周 · 起点诊断", "total": 73, "by_subject": {"math": 90.9, "c": 51.1}}], "weak": [{"kp": "TYPE-02", "kp_name": "运算符与表达式", "chapter": "第2章 数据类型与运算", "subject_id": "c", "subject_short": "C语言", "mastery": 0.0, "label": "薄弱", "weight": 3, "weeks_since": 0, "priority": 300.0, "reason": "掌握度 0（薄弱），本周刚测"}, {"kp": "CTRL-04", "kp_name": "嵌套循环与break/continue", "chapter": "第3章 控制结构", "subject_id": "c", "subject_short": "C语言", "mastery": 0.0, "label": "薄弱", "weight": 2, "weeks_since": 0, "priority": 200.0, "reason": "掌握度 0（薄弱），本周刚测"}], "recommendations": ["重点复习【C语言 · 运算符与表达式】：掌握度 0（薄弱），本周刚测。先重做本次相关错题，再对照课本例题梳理一遍方法。", "重点复习【C语言 · 嵌套循环与break/continue】：掌握度 0（薄弱），本周刚测。先重做本次相关错题，再对照课本例题梳理一遍方法。", "本周在学【C语言 · 函数的定义、调用与参数传递】：下次周测会重点覆盖，建议先整理公式/方法清单再做题。", "本周在学【C语言 · 一维数组】：下次周测会重点覆盖，建议先整理公式/方法清单再做题。"], "recent_reports": [{"week": 1, "title": "第01周周报 · 2026-11-21（73 分）", "date": "2026-11-21", "summary": "令f′(x)=0", "file": "报告/周报_01周.md"}], "formula_note": "掌握度模型：取最近至多 6 次作答的加权平均（越近的权重越高，难题权重略高）。状态区间：<40 薄弱 · 40–60 待巩固 · 60–75 基本掌握 · 75–90 已掌握 · ≥90 精通。复习间隔：薄弱 1 周、待巩固 2 周、掌握 3 周，到期后优先进入下次周测。", "footer": "本看板由周测系统自动生成 · 数据文件：数据/attempts.jsonl、数据/mastery.json · 生成脚本：脚本/grade.py"};
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function mColor(v){
+  if(v==null) return '#d1d5db';
+  if(v<40) return '#dc2626';
+  if(v<60) return '#f59e0b';
+  if(v<75) return '#eab308';
+  if(v<90) return '#22c55e';
+  return '#16a34a';
+}
+function mLabel(v){
+  if(v==null) return '未测';
+  if(v<40) return '薄弱';
+  if(v<60) return '待巩固';
+  if(v<75) return '基本掌握';
+  if(v<90) return '已掌握';
+  return '精通';
+}
+function tagClass(v){ return v==null?'untested':(v<40?'weak':v<60?'consolidating':v<75?'basic':v<90?'mastered':'excellent'); }
+
+/* ---------- 考研准备度 ---------- */
+function renderReadiness(){
+  const r = DATA.exam_readiness;
+  const block = document.getElementById('readinessBlock');
+  if(!r){ if(block) block.style.display = 'none'; return; }
+  document.getElementById('readinessSub').textContent =
+    '基于当前周测数据（高数 + C语言）的阶段估算，不是 11408 全科的真实录取概率';
+  const scoreEl = document.getElementById('readinessScore');
+  scoreEl.textContent = Math.round(r.score);
+  scoreEl.style.color = mColor(r.score);
+  document.getElementById('readinessLevel').textContent = r.level;
+  const p = r.high_score_probability;
+  document.getElementById('highScoreProb').textContent =
+    p < 0.1 ? '<0.1%' : (p < 1 ? p.toFixed(2) + '%' : (p < 10 ? p.toFixed(1) + '%' : Math.round(p) + '%'));
+  document.getElementById('readinessBar').style.width = Math.min(100, r.score) + '%';
+  document.getElementById('readinessMeta').innerHTML =
+    '<span>目标准备度：' + r.target + '（985 高分区间）</span>'
+    + '<span>还差 ' + r.gap + ' 分</span>'
+    + '<span>橙色线 = 目标线</span>';
+  document.getElementById('readinessComps').innerHTML = (r.components || []).map(c =>
+    '<div class="rd-comp"><div class="top"><span>' + esc(c.name) + '</span><b>' + c.value + '%</b></div>'
+    + '<div class="mini"><i style="width:' + Math.min(100, Math.max(0, c.value)) + '%;background:' + mColor(c.value) + '"></i></div>'
+    + '<div class="tip">' + esc(c.hint) + '</div></div>'
+  ).join('');
+  document.getElementById('readinessNote').innerHTML =
+    esc(r.formula) + '<br>' + esc(r.caveat);
+}
+
+/* ---------- KPI ---------- */
+function renderKpis(){
+  const k = DATA.kpis;
+  const items = [];
+  if(k.latest_total != null){
+    const d = k.delta_total;
+    let deltaHtml = '<span class="foot">较上次 '+(d==null?'—':(d>=0?'<span class="up">+'+d+'</span>':'<span class="down">'+d+'</span>'))+'</span>';
+    items.push({label:'最近一次周测', value:k.latest_total+'<small> / 100</small>', foot:'第 '+k.latest_week+' 周 · '+esc(k.latest_date||''), extra:deltaHtml});
+  } else {
+    items.push({label:'最近一次周测', value:'—', foot:'还没有周测成绩'});
+  }
+  items.push({label:'知识点平均掌握度', value:(k.avg_mastery==null?'—':k.avg_mastery.toFixed(1)), foot:'已测知识点按权重加权'});
+  items.push({label:'测试覆盖', value:(k.tested_kps||0)+'<small> / '+(k.learned_kps||0)+'</small>', foot:'已测 / 已学知识点'});
+  items.push({label:'薄弱知识点', value:(k.weak_count||0), foot:'掌握度 < 40，优先复习'});
+  items.push({label:'待重做错题', value:(k.wrong_pending||0), foot:'错题本自动收集，下周测优先重做'});
+  items.push({label:'累计周测', value:(k.quiz_count||0)+'<small> 次</small>', foot:'坚持就是优势'});
+  items.push({label:'距'+esc(DATA.exam_label), value:(DATA.days_left==null?'—':DATA.days_left)+'<small> 天</small>', foot:esc(DATA.exam_date||'')});
+  document.getElementById('kpis').innerHTML = items.map(it=>
+    '<div class="kpi"><div class="label">'+it.label+'</div><div class="value">'+it.value+'</div><div class="foot">'+it.foot+'</div>'+(it.extra||'')+'</div>'
+  ).join('');
+}
+
+/* ---------- 额外测试与竞赛 ---------- */
+function renderExtra(){
+  const e = DATA.extra_tests;
+  const block = document.getElementById('extraBlock');
+  if(!e){ if(block) block.style.display = 'none'; return; }
+  document.getElementById('extraSub').textContent =
+    '共 ' + e.tests.length + ' 项 · 待参加 ' + e.upcoming_count + ' 项 · 已完成 ' + e.done_count
+    + ' 项（独立于每周高数+C周测；测试前可暂停/顺延周测）';
+  const tests = (e.tests || []).slice().sort((a, b) => {
+    const rank = {upcoming: 0, missed: 1, done: 2};
+    return (rank[a.status] ?? 9) - (rank[b.status] ?? 9) || String(a.date).localeCompare(String(b.date));
+  });
+  document.getElementById('extraList').innerHTML = tests.length ? tests.map(t => {
+    const tag = t.status === 'done' ? '已完成' : (t.status === 'missed' ? '待补记录' : '待参加');
+    const tagColor = t.status === 'done' ? '#15803d' : (t.status === 'missed' ? '#b91c1c' : '#4338ca');
+    return '<div class="weak-item"><span class="pill" style="background:#eef2ff;color:' + tagColor + '">'
+      + esc(t.id) + ' · ' + tag + '</span>'
+      + '<div class="name">' + esc(t.name)
+      + '<small>' + esc(t.date) + (t.date_note ? ' · ' + esc(t.date_note) : '') + ' · ' + esc(t.type)
+      + (t.affects_quiz ? ' · 可能影响周测' : '') + '</small>'
+      + '<small>范围：' + esc(t.scope) + (t.note ? ' · ' + esc(t.note) : '') + '</small></div>'
+      + '<div class="mastery-num" style="color:' + tagColor + '">' + (t.score == null ? '' : esc(t.score)) + '</div></div>';
+  }).join('') : '<div class="empty">还没有额外测试记录。有新的选拔/竞赛时，在 配置/额外测试.json 中登记即可。</div>';
+  document.getElementById('extraNote').innerHTML = '<b>提示</b>：' + esc(e.note || '') ;
+}
+
+/* ---------- 折线图 ---------- */
+function drawTrend(){
+  const cvs = document.getElementById('trend');
+  const weeks = DATA.weeks || [];
+  const dpr = window.devicePixelRatio || 1;
+  const W = cvs.clientWidth, H = 260;
+  cvs.width = W*dpr; cvs.height = H*dpr;
+  const ctx = cvs.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0,0,W,H);
+  const pad = {l:38, r:16, t:18, b:30};
+  const cw = W-pad.l-pad.r, ch = H-pad.t-pad.b;
+  // grid
+  ctx.strokeStyle = '#eef0f5'; ctx.lineWidth = 1;
+  ctx.fillStyle = '#9ca3af'; ctx.font = '11px "Microsoft YaHei",sans-serif'; ctx.textAlign='right';
+  for(let v=0; v<=100; v+=20){
+    const y = pad.t + ch - (v/100)*ch;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W-pad.r, y); ctx.stroke();
+    ctx.fillText(String(v), pad.l-6, y+4);
+  }
+  if(!weeks.length){
+    ctx.fillStyle='#9ca3af'; ctx.font='13px "Microsoft YaHei",sans-serif'; ctx.textAlign='center';
+    ctx.fillText('第 1 次周测完成后，这里会开始绘制分数趋势', W/2, H/2);
+    return;
+  }
+  const n = weeks.length;
+  const xAt = i => n===1 ? pad.l+cw/2 : pad.l + (i/(n-1))*cw;
+  const yAt = v => pad.t + ch - (Math.max(0,Math.min(100, v))/100)*ch;
+  const series = [
+    {key:'total', color:'#111827', label:'总分'},
+    {key:'math', color:'#4f7cff', label:'高数'},
+    {key:'c', color:'#f97316', label:'C语言'}
+  ];
+  ctx.textAlign = 'center';
+  weeks.forEach((w,i)=>{
+    ctx.fillStyle='#9ca3af'; ctx.fillText('W'+w.week, xAt(i), H-10);
+  });
+  series.forEach(s=>{
+    const pts = weeks.map((w,i)=>{
+      let v = null;
+      if(s.key==='total') v = w.total;
+      else v = (w.by_subject||{})[s.key];
+      return v==null?null:{x:xAt(i), y:yAt(v), v};
+    }).filter(Boolean);
+    if(!pts.length) return;
+    ctx.strokeStyle = s.color; ctx.lineWidth = 2.2; ctx.beginPath();
+    pts.forEach((p,i)=> i? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y));
+    ctx.stroke();
+    pts.forEach(p=>{
+      ctx.beginPath(); ctx.arc(p.x,p.y,4,0,Math.PI*2);
+      ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = s.color; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.fillStyle = s.color; ctx.font='11px "Microsoft YaHei",sans-serif'; ctx.textAlign='center';
+      ctx.fillText(Math.round(p.v), p.x, p.y-9);
+    });
+  });
+}
+
+/* ---------- 薄弱点 / 建议 ---------- */
+function renderWeak(){
+  const weak = DATA.weak || [];
+  const sub = document.getElementById('weakSub');
+  sub.textContent = weak.length ? '共 '+weak.length+' 个，显示最需要优先复习的 ' + Math.min(weak.length, DATA.weak_top_n||8) + ' 个' : '暂无数据：完成第一次周测后自动生成';
+  const box = document.getElementById('weakList');
+  if(!weak.length){ box.innerHTML = '<div class="empty">还没有掌握度数据。完成第 1 次周测后，这里会自动列出薄弱知识点。</div>'; return; }
+  box.innerHTML = weak.slice(0, DATA.weak_top_n||8).map(w=>
+    '<div class="weak-item"><span class="pill '+(w.subject_id==='math'?'math':'c')+'">'+esc(w.subject_short)+'</span>'
+    +'<div class="name">'+esc(w.kp_name)+'<small>'+esc(w.chapter)+' · '+esc(w.reason||'')+'</small></div>'
+    +'<div class="mastery-num" style="color:'+mColor(w.mastery)+'">'+Math.round(w.mastery)+'</div></div>'
+  ).join('');
+}
+function renderRecs(){
+  const recs = DATA.recommendations || [];
+  const box = document.getElementById('recs');
+  box.innerHTML = recs.length ? recs.map(r=>'<li>'+r+'</li>').join('') : '<li>完成第一次周测后，系统会自动给出按优先级排序的复习建议。</li>';
+  document.getElementById('formula').innerHTML = DATA.formula_note || '';
+}
+
+/* ---------- 科目明细 ---------- */
+function renderSubjects(){
+  const box = document.getElementById('subjects');
+  box.innerHTML = '';
+  (DATA.subjects||[]).forEach(subj=>{
+    const card = document.createElement('div');
+    card.className = 'subject-card';
+    const chapHtml = (subj.chapters||[]).map(ch=>{
+      const cm = ch.mastery;
+      const kpRows = (ch.kps||[]).map(kp=>{
+        const v = kp.mastery;
+        const dim = v==null ? ' dim' : '';
+        return '<div class="kp-row">'
+          +'<div class="kp-name'+dim+'">'+esc(kp.name)+(kp.weight>=3?'<span class="w">重点</span>':'')+'</div>'
+          +'<div class="meter"><i style="width:'+(v==null?0:Math.max(2,v))+'%;background:'+mColor(v)+'"></i></div>'
+          +'<div class="kp-tag '+tagClass(v)+'">'+mLabel(v)+'</div>'
+          +'<div class="mastery-num" style="color:'+mColor(v)+'">'+(v==null?'—':Math.round(v))+'</div>'
+          +'<div class="kp-conf">'+(kp.evidence?('测'+kp.evidence+'次'+(kp.confidence>=0.5?'':' ·初步')):'')+'</div>'
+        +'</div>';
+      }).join('');
+      return '<details class="chapter"><summary><span class="arrow">▶</span>'+esc(ch.name)
+        +'<span class="chap-meta"><span class="chap-bar"><i style="width:'+(cm==null?0:Math.max(2,cm))+'%;background:'+mColor(cm)+'"></i></span>'
+        +(cm==null?'未测':Math.round(cm))+'</span></summary><div class="kp-list">'+kpRows+'</div></details>';
+    }).join('');
+    const statusTotal = (subj.learned||0)+(subj.learning||0)+(subj.not_started||0);
+    card.innerHTML =
+      '<div class="subject-head"><span class="dot" style="background:'+(subj.id==='math'?'#4f7cff':'#f97316')+'"></span>'
+      +'<h3>'+esc(subj.name)+'</h3>'
+      +'<div class="nums">'
+      +'<div>掌握均值<b style="color:'+mColor(subj.avg_mastery)+'">'+(subj.avg_mastery==null?'—':subj.avg_mastery.toFixed(1))+'</b></div>'
+      +'<div>已测 / 已学<b>'+(subj.tested||0)+' / '+(subj.learned||0)+'</b></div>'
+      +'<div>在学<b>'+(subj.learning||0)+'</b></div>'
+      +'<div>大纲总数<b>'+(subj.total||0)+'</b></div>'
+      +'</div></div>'
+      +'<div class="statusbar">'
+      +'<i class="learned" style="width:'+(subj.learned/Math.max(1,statusTotal)*100)+'%"></i>'
+      +'<i class="learning" style="width:'+(subj.learning/Math.max(1,statusTotal)*100)+'%"></i>'
+      +'<i class="notstarted" style="width:'+(subj.not_started/Math.max(1,statusTotal)*100)+'%"></i>'
+      +'</div>'
+      +'<div class="statuslegend"><span><i style="background:#22c55e"></i>已学 '+(subj.learned||0)+'</span><span><i style="background:#f59e0b"></i>在学 '+(subj.learning||0)+'</span><span><i style="background:#d1d5db"></i>未学 '+(subj.not_started||0)+'</span></div>'
+      +'<div class="chapters">'+chapHtml+'</div>';
+    box.appendChild(card);
+  });
+}
+
+/* ---------- 技术+合规 打卡 ---------- */
+function renderCompliance(){
+  const c = DATA.compliance;
+  const sub = document.getElementById('compSub');
+  if(!c){
+    sub.textContent = '未配置合规打卡模块。';
+    return;
+  }
+  sub.textContent = '每周 ' + c.duration_min + ' 分钟 · 1 个合规模块 + 3 道判断题 · 推送时间：' + c.schedule_text + '（不占周末周测）';
+  const pct = c.total ? Math.round(c.completed / c.total * 100) : 0;
+  document.getElementById('compBar').style.width = pct + '%';
+  document.getElementById('compMeta').innerHTML =
+    '<span><i style="background:#0ea5e9"></i>模块进度 ' + c.completed + ' / ' + c.total + '</span>'
+    + (c.accuracy == null ? '' : '<span>判断题正确率 ' + c.accuracy + '%</span>')
+    + (c.next ? '<span>下一模块：' + esc(c.next.title) + '</span>' : '<span>全部完成，可新增模块</span>');
+  const list = document.getElementById('compList');
+  if(!c.recent || !c.recent.length){
+    list.innerHTML = '<div class="empty">还没有打卡记录。推送时间：' + esc(c.schedule_text) + '；第 1 个模块是网络安全法。</div>';
+    return;
+  }
+  list.innerHTML = c.recent.map(r =>
+    '<div class="weak-item"><span class="pill c">' + esc(r.module_id) + '</span>'
+    + '<div class="name">' + esc(r.title) + '<small>' + esc(r.date) + '</small></div>'
+    + '<div class="mastery-num" style="color:#0284c7">' + (r.score == null ? '—' : r.score) + '</div></div>'
+  ).join('');
+}
+
+/* ---------- 每周作业 ---------- */
+function renderHomework(){
+  const h = DATA.homework;
+  const block = document.getElementById('homeworkBlock');
+  if(!h){ if(block) block.style.display = 'none'; return; }
+  document.getElementById('hwSub').textContent =
+    '第' + h.week + '周 · ' + h.date + ' · 完成 ' + h.completed + ' / ' + h.required + ' 份 · 任选周一至周五中的三天';
+  document.getElementById('hwList').innerHTML = (h.assignments || []).map(a =>
+    '<div class="weak-item"><span class="pill" style="background:' + (a.done ? '#ecfdf5' : '#eef2ff') + ';color:' + (a.done ? '#047857' : '#4338ca') + '">'
+      + esc(a.id) + ' · ' + (a.done ? '已完成' : '未完成') + '</span>'
+      + '<div class="name">作业 ' + esc(a.id) + '<small>' + a.math_count + ' 道高数 + ' + a.c_count + ' 道 C 情景编程'
+      + (a.review_count ? ' + ' + a.review_count + ' 道错题复习' : '')
+      + (a.score == null ? '' : ' · 得分 ' + esc(a.score)) + '</small></div>'
+      + '<div class="mastery-num" style="color:' + (a.done ? '#15803d' : '#6b7280') + '">' + (a.done ? '✓' : '待做') + '</div></div>'
+  ).join('');
+  document.getElementById('hwNote').textContent = h.note || '';
+}
+
+/* ---------- 三年路线图 ---------- */
+function renderRoadmap(){
+  const r = DATA.roadmap;
+  const block = document.getElementById('roadmapBlock');
+  if(!r){ if(block) block.style.display = 'none'; return; }
+  document.getElementById('rmSub').textContent =
+    r.target_program + ' · 初试 ' + r.target_exam_date + '（' + r.direction + '）';
+  document.getElementById('rmTarget').innerHTML =
+    '<b>目标</b>：' + esc(r.target_program) + '<br>' + esc(r.direction)
+    + '<br><span style="font-size:11.5px">' + esc(r.target_exam_note || '') + '</span>';
+  document.getElementById('rmTimeline').textContent = r.timeline_pct + '%';
+  document.getElementById('rmMilestone').textContent = r.milestones_done + '/' + r.milestones_total;
+  document.getElementById('rmDays').textContent = (r.days_to_exam == null ? '--' : r.days_to_exam);
+  document.getElementById('rmBar').style.width = Math.min(100, r.timeline_pct) + '%';
+
+  const cur = r.current;
+  const curBox = document.getElementById('rmCurrent');
+  if(cur){
+    curBox.innerHTML = '<h3>当前阶段：' + esc(cur.name) + '（' + esc(cur.start) + ' ~ ' + esc(cur.end) + '）</h3>'
+      + '<div class="line"><b>重点：</b>' + esc(cur.focus) + '</div>'
+      + '<div class="line"><b>时间投入：</b>' + esc(cur.hours) + '</div>'
+      + (cur.constraint ? '<div class="line" style="color:#b45309"><b>约束：</b>' + esc(cur.constraint) + '</div>' : '')
+      + '<div class="line"><b>下一步：</b>' + esc(cur.next) + '</div>'
+      + ((cur.weekly_targets && cur.weekly_targets.length) ? '<div class="line"><b>按周交付（不排每日固定时刻）：</b></div><ul class="rm-targets">'
+          + cur.weekly_targets.map(w => '<li><b>第 ' + esc(w.week) + ' 周</b> ' + esc(w.period) + '：' + esc((w.tasks || []).join('；')) + '</li>').join('')
+          + '</ul>' : '');
+  } else {
+    curBox.innerHTML = '';
+  }
+
+  document.getElementById('rmSems').innerHTML = (r.semesters || []).map(s => {
+    const cls = s.status === 'current' ? ' current' : (s.status === 'done' ? ' done' : '');
+    const tag = s.status === 'current' ? '进行中' : (s.status === 'done' ? '已过' : '未到');
+    return '<div class="rm-sem' + cls + '"><div class="t">' + esc(s.name) + ' · ' + tag + '</div>'
+      + '<div class="d">' + esc(s.start) + ' ~ ' + esc(s.end) + '</div>'
+      + '<div class="f">' + esc(s.focus) + '</div>'
+      + (s.constraint ? '<div class="f" style="color:#b45309">⚠ ' + esc(s.constraint) + '</div>' : '')
+      + '</div>';
+  }).join('');
+
+  document.getElementById('rmSubjects').innerHTML = (r.subjects || []).map(s =>
+    '<div class="rm-subject"><div class="t">' + esc(s.name) + '</div>'
+    + '<div class="l"><b>现在：</b>' + esc(s.now) + '</div>'
+    + '<div class="l"><b>下一步：</b>' + esc(s.next) + '</div>'
+    + '<div class="l"><b>目标：</b>' + esc(s.goal) + '</div></div>'
+  ).join('');
+
+  const nextId = r.next_milestone ? r.next_milestone.id : null;
+  document.getElementById('rmMilestones').innerHTML = (r.milestones || []).map(m => {
+    const cls = m.done ? ' done' : (m.id === nextId ? ' next' : '');
+    const mark = m.done ? '✓ ' : (m.id === nextId ? '▶ ' : '');
+    return '<div class="rm-ms' + cls + '">'
+      + '<div class="t">' + mark + esc(m.id) + ' · ' + esc(m.title) + '</div>'
+      + '<div class="d">' + esc(m.date) + ' · ' + esc(m.category) + (m.id === nextId ? ' · 下一里程碑' : '') + '</div>'
+      + '<div class="c">' + esc(m.criteria) + '</div></div>';
+  }).join('');
+
+  document.getElementById('rmRules').innerHTML =
+    '<b>长期规则</b><br>' + (r.rules || []).map(x => '· ' + esc(x)).join('<br>');
+}
+
+/* ---------- 本周课程表 ---------- */
+function renderTimetable(){
+  const t = DATA.timetable;
+  const block = document.getElementById('timetableBlock');
+  if(!t || !t.days || !t.days.length){ if(block) block.style.display='none'; return; }
+  const now = new Date();
+  const todayNum = now.getDay() === 0 ? 7 : now.getDay();
+  const late = now.getHours() >= 21;
+  const startNum = late ? (todayNum === 7 ? 1 : todayNum + 1) : todayNum;
+  const startDay = t.days.find(d => d.day === startNum) || t.days[0];
+  const visibleDays = t.days.filter(d => d.day >= startNum);
+  const pastNames = t.days.filter(d => d.day < startNum).map(d => d.name);
+  document.getElementById('ttSub').textContent =
+    (t.week_label ? t.week_label + (t.week_range ? '（' + t.week_range + '）' : '') + ' · ' : '')
+    + '不标具体时刻：当天按第1、2、3段顺序，在空闲时间开始即可；固定任务按系统提醒。'
+    + (pastNames.length ? '（' + pastNames.join('、') + '已过）' : '');
+  const firstDay = visibleDays.length ? visibleDays[0] : startDay;
+  const firstBlock = firstDay && firstDay.blocks && firstDay.blocks[0];
+  let tip;
+  if(late){
+    tip = '今天已结束，' + firstDay.name + '从第1段开始：' + firstBlock.subject + ' — '
+      + firstBlock.task + '（' + firstBlock.duration + '）。';
+  } else if(firstBlock){
+    tip = '今天（' + firstDay.name + '）从第1段开始：' + firstBlock.subject + ' — '
+      + firstBlock.task + '（' + firstBlock.duration + '）。';
+  } else {
+    tip = '本周剩余时间没有固定安排，按空闲时间自行安排。';
+  }
+  const tt = document.getElementById('ttToday');
+  tt.textContent = tip;
+  const strip = document.getElementById('todayStrip');
+  if(strip){ strip.style.display = 'block'; strip.textContent = '📌 接下来：' + tip; }
+  document.getElementById('ttGrid').innerHTML = (visibleDays.length ? visibleDays : t.days).map(d => {
+    const isToday = d.day === todayNum && !late;
+    const isNext = d.day === startNum && late;
+    return '<div class="tt-day' + (isToday || isNext ? ' today' : '') + '">'
+      + '<div class="tt-day-h"><b>' + esc(d.name) + '</b>'
+      + (isToday ? '<span class="tt-badge">今天</span>' : (isNext ? '<span class="tt-badge">接下来</span>' : ''))
+      + '</div>'
+      + '<div class="tt-focus">' + esc(d.focus || '') + '</div>'
+      + (d.blocks || []).map(b =>
+          '<div class="tt-block"><div class="tt-time">' + esc(b.order || '') + ' · ' + esc(b.duration || '') + '</div>'
+          + '<div class="tt-subject">' + esc(b.subject) + '</div>'
+          + '<div class="tt-task">' + esc(b.task) + '</div></div>'
+        ).join('')
+      + '</div>';
+  }).join('');
+  document.getElementById('ttNote').innerHTML = esc(t.meta && t.meta.note || '')
+    + (t.meta && t.meta.daily_word_app ? '<br>' + esc(t.meta.daily_word_app) : '')
+    + (t.meta && t.meta.homework_note ? '<br>' + esc(t.meta.homework_note) : '');
+}
+
+/* ---------- 学习计划 ---------- */
+function renderPlan(){
+  const p = DATA.plan_week;
+  const sub = document.getElementById('planSub');
+  const body = document.getElementById('planBody');
+  if(!p){ sub.textContent = '未配置学习计划（配置/学习计划.json）'; return; }
+  sub.textContent = p.label + ' · ' + p.date + ' · 模式：' + p.special
+    + '（周测按计划自动出题，不再每周询问进度）';
+  body.innerHTML =
+    '<div style="font-size:14px;margin:4px 0"><b>高数</b>：' + esc(p.math_topic) + '</div>'
+    + '<div style="font-size:14px;margin:4px 0"><b>C语言</b>：' + esc(p.c_topic) + '</div>'
+    + (p.note ? '<div class="note">' + esc(p.note) + '</div>' : '')
+    + '<div class="note">期末：' + esc(p.exam_primary || '') + (p.exam_alternate ? '（备选 ' + esc(p.exam_alternate) + '）' : '') + '</div>';
+}
+
+/* ---------- 错题本 ---------- */
+function renderWrongbook(){
+  const w = DATA.wrongbook;
+  const sub = document.getElementById('wrongSub');
+  const list = document.getElementById('wrongList');
+  if(!w){ sub.textContent = '错题本未初始化'; return; }
+  sub.textContent = '待重做 ' + w.pending + ' 题 · 已解决 ' + w.resolved + ' 题'
+    + (w.redo_accuracy == null ? '' : ' · 重做正确率 ' + w.redo_accuracy + '%')
+    + '（周测得分低于 80% 的题自动进入，下次周测优先重做）';
+  if(!w.items || !w.items.length){
+    list.innerHTML = '<div class="empty">暂无待重做错题。每次周测得分低于 80% 的题会自动进入错题本，下次周测优先重做。</div>';
+    return;
+  }
+  list.innerHTML = w.items.map(x =>
+    '<div class="weak-item"><span class="pill ' + (x.subject === 'math' ? 'math' : 'c') + '">' + esc(x.subject_short || '') + '</span>'
+    + '<div class="name">' + esc(x.kp_name || '') + '<small>第' + esc(x.last_wrong_week || '?') + '周错 · '
+    + esc(x.points) + ' 分题 · 当时得分 ' + esc(x.earned) + '/' + esc(x.points)
+    + (x.error_tags && x.error_tags.length ? ' · 错因：' + esc(x.error_tags.join('/')) : '') + '</small></div>'
+    + '<div class="mastery-num" style="color:#b91c1c">' + (x.redo_attempts ? ('重做 ' + x.redo_attempts + ' 次') : '待重做') + '</div></div>'
+  ).join('');
+}
+
+/* ---------- 英语小测 ---------- */
+function renderEnglish(){
+  const e = DATA.english;
+  const sub = document.getElementById('engSub');
+  if(!e){ sub.textContent = '未配置英语小测'; return; }
+  sub.textContent = '每周 ' + e.duration_min + ' 分钟 · 从 EN-02 起为 10 个短语 + 1 篇阅读（3 题） · 推送时间：' + e.schedule_text + '（不占周末周测）';
+  const pct = e.total ? Math.round(e.completed / e.total * 100) : 0;
+  document.getElementById('engBar').style.width = pct + '%';
+  document.getElementById('engMeta').innerHTML =
+    '<span><i style="background:#8b5cf6"></i>批次进度 ' + e.completed + ' / ' + e.total + '</span>'
+    + (e.avg_score == null ? '' : '<span>平均分 ' + e.avg_score + '</span>')
+    + (e.next ? '<span>下一批次：' + esc(e.next.title) + '</span>' : '<span>全部完成，可补充新批次</span>');
+  const list = document.getElementById('engList');
+  if(!e.recent || !e.recent.length){
+    list.innerHTML = '<div class="empty">还没有英语小测记录。推送时间：' + esc(e.schedule_text)
+      + (e.next ? '；下一批次：' + esc(e.next.title) : '；下一批次待配置') + '。</div>';
+    return;
+  }
+  list.innerHTML = e.recent.map(r =>
+    '<div class="weak-item"><span class="pill" style="background:#f5f3ff;color:#6d28d9">' + esc(r.batch_id) + '</span>'
+    + '<div class="name">' + esc(r.title) + '<small>' + esc(r.date) + ' · ' + (r.mode === 'phrase' ? '短语' : '词汇') + ' ' + esc(r.vocab_correct) + '/'
+    + esc(r.vocab_total) + ' · 阅读 ' + esc(r.reading_correct) + '/' + esc(r.reading_total) + '</small></div>'
+    + '<div class="mastery-num" style="color:#7c3aed">' + (r.score == null ? '—' : r.score) + '</div></div>'
+  ).join('');
+}
+
+/* ---------- 周报 ---------- */
+function renderReports(){
+  const reps = DATA.recent_reports || [];
+  const box = document.getElementById('reports');
+  box.innerHTML = reps.length ? reps.map(r=>
+    '<div class="rep"><a href="'+esc(r.file)+'">'+esc(r.title)+'</a><p>'+esc(r.summary||'')+'</p></div>'
+  ).join('') : '<div class="empty">还没有周报。每次周测评分后自动生成《周报_第XX周.md》。</div>';
+}
+
+function init(){
+  document.title = DATA.title || document.title;
+  document.getElementById('title').textContent = DATA.title || '学习进度看板';
+  document.getElementById('subtitle').textContent = '最后更新：'+(DATA.generated_at||'—')+' · 数据来源：每周周测评分记录';
+  document.getElementById('profileLine').textContent = DATA.profile_line || '';
+  document.getElementById('examLabel').textContent = '距'+ (DATA.exam_label||'考试');
+  document.getElementById('daysLeft').textContent = DATA.days_left==null ? '--' : DATA.days_left;
+  renderKpis(); renderReadiness(); renderPlan(); renderTimetable(); renderHomework(); renderRoadmap(); renderExtra(); drawTrend(); renderWeak(); renderRecs(); renderSubjects(); renderCompliance(); renderWrongbook(); renderEnglish(); renderReports();
+  if(DATA.homework && DATA.homework.pdf){
+    document.getElementById('qlHomework').href = '/records.html';
+    document.getElementById('qlHomework').textContent = '📘 学习记录';
+  } else {
+    document.getElementById('qlHomework').textContent = '📘 学习记录';
+  }
+  document.getElementById('footer').textContent = DATA.footer || '';
+  window.addEventListener('resize', drawTrend);
+}
+init();
+</script>
+</body>
+</html>

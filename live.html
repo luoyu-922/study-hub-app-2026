@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>实时学习看板</title><link rel="stylesheet" href="style.css">
+<style>
+.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.live-stat{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px;box-shadow:0 6px 18px rgba(15,23,42,.04)}
+.live-stat .label{color:#6b7280;font-size:12px}
+.live-stat .big{font-size:26px;font-weight:800;color:#312e81;margin:2px 0}
+.live-stat .sub{color:#6b7280;font-size:12px}
+.record{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #eef2f7;font-size:13px}
+.record .t{color:#6b7280;font-size:11.5px}
+.badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;background:#eef2ff;color:#4338ca;margin-left:6px}
+.gate input{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:10px;font:inherit;margin:6px 0}
+.quickrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quickrow a{flex:1 1 auto;text-align:center;padding:10px 8px;border-radius:10px;background:#eef2ff;color:#3730a3;text-decoration:none;font-size:13px;font-weight:600}
+.tt-day{margin:10px 0 0;padding-top:10px;border-top:1px dashed #eef2f7}
+.tt-head{font-size:15px;font-weight:800;color:#312e81}
+.tt-focus{color:#6b7280;font-size:12px;margin:2px 0 6px}
+.tt-block{display:grid;grid-template-columns:52px 58px 1fr auto;gap:6px;align-items:start;padding:5px 0;font-size:12.5px}
+.tt-order{color:#4338ca;font-weight:700}
+.tt-subj{color:#111827;font-weight:600}
+.tt-task{min-width:0;overflow-wrap:anywhere}
+.tt-dur{color:#9ca3af;font-size:11px;white-space:nowrap}
+@media(max-width:520px){.live-grid{grid-template-columns:1fr}.tt-block{grid-template-columns:46px 52px 1fr;gap:5px}.tt-dur{display:none}}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><h1>实时学习看板</h1><p>英语 / 合规进度从云端实时读取 · 打开自动刷新</p></div>
+
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <div><b>距离 期末考试</b><div class="muted">2026-12-31</div></div>
+  <div><span class="big" id="days" style="font-size:28px;font-weight:800;color:#312e81">--</span> <span class="muted">天</span></div>
+</div>
+
+<div class="card"><h2>本周日程 <span class="badge">第3周</span></h2><div class="muted" style="margin-bottom:4px">12-07～12-13 · 按今天自动显示</div><div id="ttBox"></div></div>
+
+<div class="card" style="border-color:#c7d2fe"><h2>本周周测 <span class="badge">第03周</span></h2><div class="muted">2026-12-14 · 90 分钟 · 满分 100 分</div><a class="btn" href="quiz.html" style="display:block;text-align:center;text-decoration:none">开始答题</a><div class="small muted" style="margin-top:8px">交卷后导出答案 JSON，发回聊天窗口批改；看板会在批改后更新。</div></div><div id="gate" class="card gate" style="display:none">
+  <h2>输入访问码</h2>
+  <p class="muted">和提交作业时用的访问码一样，默认 study2026。输入一次后本机会记住。</p>
+  <input id="code" type="password" inputmode="text" placeholder="访问码" autocomplete="current-password">
+  <button class="btn" id="unlock">查看云端进度</button>
+  <div id="gateMsg" class="err" style="display:none"></div>
+</div>
+
+<div id="content" style="display:block">
+  <div class="live-grid">
+    <div class="live-stat"><div class="label">英语小测</div><div class="big" id="enDone">--</div><div class="sub" id="enSub">完成批次</div></div>
+    <div class="live-stat"><div class="label">英语平均分</div><div class="big" id="enAvg">--</div><div class="sub">按已提交批次</div></div>
+    <div class="live-stat"><div class="label">技术+合规</div><div class="big" id="cpDone">--</div><div class="sub" id="cpSub">完成模块</div></div>
+    <div class="live-stat"><div class="label">合规平均分</div><div class="big" id="cpAvg">--</div><div class="sub">按已提交模块</div></div>
+  </div>
+
+  <div class="card"><h2>下一步</h2><div id="nextBox" class="small"></div></div>
+  <div class="card"><h2>最近提交 <span class="badge" id="count">0</span></h2><div id="recent"></div></div>
+  <div class="card"><h2>本周计划</h2><div id="planBox" class="small"></div></div>
+  <div class="quickrow">
+    <a href="english.html">📘 英语</a>
+    <a href="compliance.html">🛡 合规</a>
+    <a href="records.html">📋 记录</a>
+    <a href="dashboard.html">📊 完整看板</a>
+  </div>
+  <p class="small muted" style="margin-top:12px">英语/合规为云端实时数据；高数/C语言周测仍在本地，完整看板为最近一次快照。</p>
+</div>
+</div>
+<script>
+const SB_URL = "https://thtdzlvjgrhpzomyktlr.supabase.co";
+const SB_KEY = "sb_publishable_SR2kVXH0peBVONqTelCV-w_YFdnBXG2";
+const SB_HEADERS = {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY};
+const EN = [{"id": "EN-02", "title": "短语 + 阅读：考研高频短语", "sub": "13 题"}, {"id": "EN-03", "title": "短语 + 阅读：考研高频短语（二）", "sub": "20 题"}];
+const CP = [{"id": "CMP-02", "title": "数据安全法：分类分级与数据安全审查", "sub": "3 题"}, {"id": "CMP-03", "title": "个人信息保护法：合法性基础、敏感信息与跨境", "sub": "8 题"}, {"id": "CMP-04", "title": "数据出境合规：三条路径与安全评估", "sub": "3 题"}, {"id": "CMP-05", "title": "等保 2.0：五个规定动作与扩展要求", "sub": "3 题"}, {"id": "CMP-06", "title": "ISO 27001 / 27701：ISMS 与隐私信息管理", "sub": "3 题"}, {"id": "CMP-07", "title": "AI 治理：生成式 AI、算法备案与内容标识", "sub": "3 题"}, {"id": "CMP-08", "title": "电子数据取证与网络犯罪（公安技术视角）", "sub": "3 题"}];
+const PLAN = {"week": 3, "label": "第3周", "date": "2026-12-14", "special": "weekly", "math_topic": "第五章 定积分：概念与性质、牛顿-莱布尼茨公式、换元与分部、反常积分、定积分应用", "c_topic": "函数与数组收尾（参数传递与递归、一维/二维数组、字符数组）", "math_chapters": ["M5"], "c_frontier": "C5", "note": "复习不定积分；C 语言进入指针（408 数据结构核心前置）。 截至12-08：不定积分已学完、刚进入定积分；W3先用15分钟回顾不定积分错题，再进入定积分。 C 语言本轮退回 C4/C5 收尾（函数、数组），不进入指针；指针放到 W4。", "exam_primary": "2026-12-31", "exam_alternate": "", "cadence": {"quiz": "周六 19:30（90 分钟，满分 100）", "english": "周二 20:00（30–35 分钟，15 短语 + 长阅读 5 题）", "compliance": "周三 20:30（40 分钟，8 道判断题）", "mock": "W5 期末全真模拟（120 分钟，满分 100）"}};
+const TT = {"week_start": "2026-12-07", "label": "第3周", "range": "12-07～12-13", "days": [{"day": 1, "name": "周一", "focus": "高数概念 + C 指针起步", "blocks": [{"order": "热身", "duration": "约15分钟", "subject": "高数复习", "task": "先回顾不定积分错题（3道），再进入定积分", "type": "transition"}, {"order": "第1段", "duration": "约60分钟", "subject": "高数", "topic_index": 0, "activity": "例题 + 课后题", "type": "math", "task": "概念与性质：例题 + 课后题"}, {"order": "第2段", "duration": "约50分钟", "subject": "C语言", "topic_index": 0, "activity": "教材例题 + 读程序", "type": "c", "task": "参数传递与递归：教材例题 + 读程序"}, {"order": "第3段", "duration": "约20分钟", "subject": "英语", "task": "短语复习 / 单词 App", "type": "english"}]}, {"day": 2, "name": "周二", "focus": "C 指针与数组 + 英语小测", "blocks": [{"order": "第1段", "duration": "约50分钟", "subject": "C语言", "topic_index": 1, "activity": "编程 + 调试", "type": "c", "task": "一维/二维数组：编程 + 调试"}, {"order": "第2段", "duration": "约20分钟", "subject": "英语", "task": "本周小测（固定时段，约20分钟）", "type": "english"}, {"order": "第3段", "duration": "约50分钟", "subject": "高数", "topic_index": 1, "activity": "计算题", "type": "math", "task": "牛顿-莱布尼茨公式：计算题"}, {"order": "第4段", "duration": "约10分钟", "subject": "复盘", "task": "记下今天卡住的点", "type": "review"}]}, {"day": 3, "name": "周三", "focus": "高数换元/分部 + 合规", "blocks": [{"order": "第1段", "duration": "约60分钟", "subject": "高数", "type": "math", "task": "定积分概念与性质 + 牛顿-莱布尼茨公式：例题 + 计算"}, {"order": "第2段", "duration": "约30分钟", "subject": "合规", "task": "技术+合规打卡（固定时段，约30分钟）", "type": "compliance"}, {"order": "第3段", "duration": "约25分钟", "subject": "C语言", "type": "c", "task": "函数参数与递归：教材例题 + 读程序"}]}, {"day": 4, "name": "周四", "focus": "C 指针综合 + 高数反常积分", "blocks": [{"order": "第1段", "duration": "约60分钟", "subject": "C语言", "type": "c", "task": "一维/二维数组：编程 + 调试"}, {"order": "第2段", "duration": "约50分钟", "subject": "高数", "type": "math", "task": "换元与分部 + 反常积分：例题 + 计算"}, {"order": "第3段", "duration": "约20分钟", "subject": "英语", "task": "短语复习 / 单词 App", "type": "english"}]}, {"day": 5, "name": "周五", "focus": "定积分应用 + 指针复盘", "blocks": [{"order": "第1段", "duration": "约60分钟", "subject": "高数", "type": "math", "task": "定积分应用 + 本周错题：综合题"}, {"order": "第2段", "duration": "约50分钟", "subject": "C语言", "type": "c", "task": "字符数组/函数数组综合：编程 + 错题"}, {"order": "第3段", "duration": "约20分钟", "subject": "作业", "task": "检查本周作业 / 补缺", "type": "homework"}]}, {"day": 6, "name": "周六", "focus": "周测 + 复盘", "blocks": [{"order": "第1段", "duration": "90分钟", "subject": "周测", "task": "本周周测（固定时段，90分钟）", "type": "quiz"}, {"order": "第2段", "duration": "约30分钟", "subject": "复盘", "task": "对答案 / 记录错题", "type": "review"}]}, {"day": 7, "name": "周日", "focus": "补作业 + 下周预习 + 备份", "blocks": [{"order": "第1段", "duration": "约60分钟", "subject": "作业", "task": "补本周作业 / 错题", "type": "homework"}, {"order": "第2段", "duration": "约30分钟", "subject": "预习", "task": "浏览 W4：微分方程、C 指针/字符串/结构体，标出不懂的点", "type": "preview"}, {"order": "第3段", "duration": "固定", "subject": "备份", "task": "系统自动备份（固定）", "type": "backup"}]}]};
+function renderTT(){
+  const box = $('ttBox'); if(!box) return;
+  const start = new Date(TT.week_start + 'T00:00:00+08:00');
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.floor((today - start) / 86400000) + 1;
+  let html = '';
+  if(diff < 1){ html = '<div class="muted">本周课表尚未开始。</div>'; }
+  else if(diff > 7){ html = '<div class="muted">本周课表已结束；下周课表生成后会更新。</div>'; }
+  else {
+    const cur = TT.days.find(d => d.day === diff);
+    const future = TT.days.filter(d => d.day > diff);
+    if(cur){
+      html += '<div class="tt-day"><div class="tt-head">今天 · ' + esc(cur.name) + ' <span class="badge">' + esc(cur.focus || '') + '</span></div>';
+      html += (cur.blocks || []).map(b => '<div class="tt-block"><span class="tt-order">' + esc(b.order || '') + '</span><span class="tt-subj">' + esc(b.subject || '') + '</span><span class="tt-task">' + esc(b.task || '') + '</span><span class="tt-dur">' + esc(b.duration || '') + '</span></div>').join('');
+      html += '</div>';
+    } else { html += '<div class="muted">今天不在本周课表范围内。</div>'; }
+    if(future.length){
+      html += '<div class="tt-day"><div class="tt-head">接下来</div>';
+      html += future.map(d => '<div class="tt-focus" style="margin-top:7px"><b>' + esc(d.name) + '</b> · ' + esc(d.focus || '') + '</div>' + (d.blocks || []).map(b => '<div class="tt-block"><span class="tt-order">' + esc(b.order || '') + '</span><span class="tt-subj">' + esc(b.subject || '') + '</span><span class="tt-task">' + esc(b.task || '') + '</span><span class="tt-dur">' + esc(b.duration || '') + '</span></div>').join('')).join('');
+      html += '</div>';
+    }
+  }
+  box.innerHTML = html;
+}
+const $ = id => document.getElementById(id);
+function esc(s){return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function daysLeft(){const t = new Date('2026-12-31T00:00:00+08:00'); return Math.max(0, Math.ceil((t - new Date()) / 86400000));}
+function showGate(msg){$('gate').style.display='block';$('content').style.display='none';if(msg){$('gateMsg').style.display='block';$('gateMsg').textContent=msg;}}
+async function load(){
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/submissions?select=type,item_id,score,total,created_at&order=created_at.desc&limit=100', {headers: SB_HEADERS});
+    const j = await r.json();
+    if(!r.ok) throw new Error(j.message || '读取失败');
+    render(Array.isArray(j) ? j : []);
+  } catch(e) {
+    $('content').style.display = 'block';
+    $('gate').style.display = 'none';
+    const box = $('nextBox');
+    if(box) box.innerHTML = '<div class="err">云端读取失败：' + esc(e.message) + '</div>';
+  }
+}
+function latestMap(records){
+  const map = new Map();
+  for(const r of records){
+    if(!map.has(r.type + '|' + r.item_id)) map.set(r.type + '|' + r.item_id, r);
+  }
+  return map;
+}
+function avgFor(records, type){
+  const arr = records.filter(r => r.type === type);
+  if(!arr.length) return null;
+  return Math.round(arr.reduce((s,r)=>s + (r.total ? r.score / r.total * 100 : 0), 0) / arr.length);
+}
+function render(records){
+  $('gate').style.display='none';$('content').style.display='block';
+  $('days').textContent = daysLeft();
+  const lm = latestMap(records);
+  const enRows = EN.map(x => ({...x, r: lm.get('english|' + x.id)}));
+  const cpRows = CP.map(x => ({...x, r: lm.get('compliance|' + x.id)}));
+  const enDone = enRows.filter(x => x.r);
+  const cpDone = cpRows.filter(x => x.r);
+  $('enDone').textContent = enDone.length + '/' + EN.length;
+  $('cpDone').textContent = cpDone.length + '/' + CP.length;
+  $('enAvg').textContent = avgFor(records, 'english') == null ? '—' : avgFor(records, 'english') + ' 分';
+  $('cpAvg').textContent = avgFor(records, 'compliance') == null ? '—' : avgFor(records, 'compliance') + ' 分';
+  $('enSub').textContent = enDone.length ? '最近：' + enDone[enDone.length-1].id : '还没有提交';
+  $('cpSub').textContent = cpDone.length ? '最近：' + cpDone[cpDone.length-1].id : '还没有提交';
+  const nextEn = enRows.find(x => !x.r);
+  const nextCp = cpRows.find(x => !x.r);
+  $('nextBox').innerHTML = (nextEn ? '<div>📘 英语：<b>' + esc(nextEn.id) + '</b> · ' + esc(nextEn.title) + '</div>' : '<div>📘 英语：全部完成</div>') +
+    (nextCp ? '<div style="margin-top:6px">🛡 合规：<b>' + esc(nextCp.id) + '</b> · ' + esc(nextCp.title) + '</div>' : '<div style="margin-top:6px">🛡 合规：全部完成</div>');
+  const rows = records.slice(0, 12);
+  $('count').textContent = records.length;
+  $('recent').innerHTML = rows.length ? rows.map(r => '<div class="record"><div><b>' + (r.type === 'english' ? '📘 ' + esc(r.item_id) : '🛡 ' + esc(r.item_id)) + '</b><div class="t">' + esc(String(r.created_at).replace('T',' ').slice(0,16)) + '</div></div><div><b>' + r.score + '/' + r.total + '</b></div></div>').join('') : '<div class="muted">还没有提交记录</div>';
+  const p = PLAN || {};
+  $('planBox').innerHTML = '<div><b>' + esc(p.label || '本周') + '</b>' + (p.date ? ' · ' + esc(p.date) : '') + '</div>' +
+    (p.math_topic ? '<div style="margin-top:5px">高数：' + esc(p.math_topic) + '</div>' : '') +
+    (p.c_topic ? '<div style="margin-top:5px">C语言：' + esc(p.c_topic) + '</div>' : '') +
+    (p.note ? '<div class="muted" style="margin-top:5px">' + esc(p.note) + '</div>' : '');
+}
+$('unlock').onclick = () => {const c = $('code').value.trim();if(!c){$('gateMsg').style.display='block';$('gateMsg').textContent='请输入访问码';return;}localStorage.setItem('study_code',c);load();};
+$('code').addEventListener('keydown', e => {if(e.key === 'Enter') $('unlock').click();});
+$('days').textContent = daysLeft();
+renderTT();
+load();
+setInterval(() => {if($('content').style.display !== 'none') load(); renderTT();}, 60000);
+</script></body></html>
