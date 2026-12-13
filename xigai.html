@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>习概学习 · 导论</title><link rel="stylesheet" href="style.css">
+<style>
+.learn-section{border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.learn-title{font-weight:800;color:#312e81;font-size:14.5px;margin-bottom:6px}
+.learn-body{font-size:13.5px;line-height:1.85;color:#1f2937}
+.learn-points{margin-top:8px}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:3px 9px;font-size:11px;margin:3px 4px 0 0}
+.map-item{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #eef2f7;font-size:13px;line-height:1.7}
+.map-num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#4338ca;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.check{border:1px solid #e5e7eb;border-radius:11px;padding:11px;margin:9px 0;background:#fff}
+.check-q{font-size:13.5px;line-height:1.7;margin-bottom:7px}
+.check-input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:13px}
+.check-result{margin-top:7px;font-size:13px;border-radius:8px;padding:8px 10px}
+.check-result.ok{background:#ecfdf5;border:1px solid #a7f3d0}
+.check-result.bad{background:#fef2f2;border:1px solid #fecaca}
+.check-result:empty{display:none}
+.example{background:#fff;border:1px solid #c7d2fe;border-radius:13px;padding:13px;margin:12px 0}
+.example-q{font-size:13.5px;line-height:1.8;background:#f8fafc;border-radius:9px;padding:10px;margin:8px 0}
+#exampleAnswer{font-size:13px;line-height:1.8;border-top:1px dashed #eef2f7;padding-top:8px;margin-top:8px}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><h1>📕 习概学习 · 导论</h1><p>先学后测 · 2023 版教材结构 · 导论样板</p></div>
+
+<div class="card">
+  <h2>本章怎么学</h2>
+  <p class="small muted">不要直接做题。先看地图和知识块，再做即时检测，最后看带做例题。导论约 20 分钟。</p>
+</div>
+
+<div class="card"><h2>一、本章地图</h2><div id="mapBox"></div></div>
+<div class="card"><h2>二、知识块精讲</h2><div id="learnBox"></div></div>
+<div class="card"><h2>三、即时检测 <span class="badge" id="checkScore">未检测</span></h2><div id="checkBox"></div><button class="btn" id="gradeChecks">对答案</button></div>
+
+<div class="card"><h2>四、带做一道例题</h2><div class="example">
+  <div class="example-q" id="exampleQ"></div>
+  <button class="reveal" id="exampleBtn">显示答题思路</button>
+  <div id="exampleAnswer" style="display:none"></div>
+</div></div>
+
+<div class="card small muted">第一批先做导论样板；确认讲解深度后，再补第1–4章的学习页和练习。之后第5–17章。</div>
+<div class="card small"><a href="index.html">← 返回首页</a></div>
+</div>
+<script src="xigai-data.js"></script>
+<script src="xigai.js"></script>
+<script>
+if (window.XIGAI_DATA) {
+  document.getElementById('exampleQ').textContent = window.XIGAI_DATA.chapters[0].example.prompt;
+}
+</script>
+</body></html>
