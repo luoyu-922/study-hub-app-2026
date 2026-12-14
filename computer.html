@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>计算机期末冲刺</title><link rel="stylesheet" href="style.css">
+<style>
+.exam-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.exam-meta div{background:#f8fafc;border-radius:10px;padding:10px 12px;font-size:13px}
+.exam-meta b{color:#312e81}
+.chapter-title{margin:16px 0 6px;padding:7px 10px;border-radius:8px;background:#eef2ff;color:#3730a3;font-size:13px;font-weight:800}
+.qno{color:#4338ca;font-weight:800}
+.q-answer{margin-top:6px;padding:8px 10px;border-radius:8px;font-size:12.5px}
+.q-answer.ok{background:#ecfdf5;border:1px solid #a7f3d0}
+.q-answer.bad{background:#fef2f2;border:1px solid #fecaca}
+.wps-task{border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin:12px 0;background:#fff}
+.wps-head{display:flex;align-items:center;gap:8px;font-size:15px}
+.wps-num{background:#4338ca;color:#fff;border-radius:999px;font-size:11px;padding:3px 9px}
+.wps-actions{margin:10px 0}
+.wps-download{display:inline-block;text-decoration:none;background:#eef2ff;color:#3730a3;padding:9px 12px;border-radius:9px;font-size:13px;font-weight:700}
+.req{padding-left:22px;margin:8px 0 10px;font-size:13px;line-height:1.8}
+.req li{margin:4px 0}
+details summary{cursor:pointer;color:#4338ca;font-size:13px;font-weight:700}
+details ul{font-size:12.5px;line-height:1.7}
+.result{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px;margin:12px 0;font-size:14px}
+@media(max-width:520px){.exam-meta{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><h1>💻 计算机期末冲刺</h1><p>《大学计算机基础》目录出题 · 客观题 + WPS 表格操作</p></div>
+
+<div class="card">
+  <h2>考试结构</h2>
+  <div class="exam-meta">
+    <div><b>客观题 50 分</b><br>单选 30×1 + 判断 20×1</div>
+    <div><b>操作题 50 分</b><br>WPS 电子表格</div>
+    <div><b>考试日期</b><br>2026-12-28 至 12-31（择期）</div>
+    <div><b>考试形式</b><br>线下机房，闭卷，80 分钟</div>
+    <div><b>时长</b><br>80 分钟</div>
+    <div><b>范围</b><br>第1、3、4章 + 5.4 + AI通识</div>
+  </div>
+  <p class="small muted" style="margin-bottom:0">本页客观题按目录与 PPT 内容自编，用于查漏；操作题需在 WPS 中实际完成。</p>
+</div>
+
+<div class="card">
+  <h2>一、客观题练习 <span id="lastScore" class="badge">未提交</span></h2>
+  <p class="small muted">共 50 题，做完点“交卷”，会显示得分、正确答案和解析。</p>
+  <div id="quizBox"></div>
+  <div id="resultBox"></div>
+  <button class="btn" id="submitQuiz">交卷并查看解析</button>
+</div>
+
+<div class="card">
+  <h2>二、WPS 表格操作专项</h2>
+  <p class="small muted">下载题目文件，在 WPS 表格中完成；做完再对照参考结果和检查点。考试环境为 WPS 教育考试专版，注意菜单位置可能不同。</p>
+  <div id="wpsList"></div>
+</div>
+
+<div class="card small"><a href="index.html">← 返回首页</a></div>
+</div>
+<script src="computer-data.js"></script>
+<script src="computer.js"></script>
+</body></html>
