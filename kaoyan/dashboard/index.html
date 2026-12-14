@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>实时学习看板</title><link rel="stylesheet" href="style.css">
+<title>实时学习看板</title><link rel="stylesheet" href="../../style.css">
 <style>
 .live-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .live-stat{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px;box-shadow:0 6px 18px rgba(15,23,42,.04)}
@@ -33,7 +33,7 @@
 
 <div class="card"><h2>本周日程 <span class="badge">第3周</span></h2><div class="muted" style="margin-bottom:4px">12-07～12-13 · 按今天自动显示</div><div id="ttBox"></div></div>
 
-<div class="card" style="border-color:#c7d2fe"><h2>本周周测 <span class="badge">第03周</span></h2><div class="muted">2026-12-14 · 90 分钟 · 满分 100 分</div><a class="btn" href="quiz.html" style="display:block;text-align:center;text-decoration:none">开始答题</a><div class="small muted" style="margin-top:8px">交卷后导出答案 JSON，发回聊天窗口批改；看板会在批改后更新。</div></div><div id="gate" class="card gate" style="display:none">
+<div class="card" style="border-color:#c7d2fe"><h2>本周周测 <span class="badge">第03周</span></h2><div class="muted">2026-12-14 · 90 分钟 · 满分 100 分</div><a class="btn" href="../math-c/index.html" style="display:block;text-align:center;text-decoration:none">开始答题</a><div class="small muted" style="margin-top:8px">交卷后导出答案 JSON，发回聊天窗口批改；看板会在批改后更新。</div></div><div id="gate" class="card gate" style="display:none">
   <h2>输入访问码</h2>
   <p class="muted">和提交作业时用的访问码一样，默认 study2026。输入一次后本机会记住。</p>
   <input id="code" type="password" inputmode="text" placeholder="访问码" autocomplete="current-password">
@@ -53,15 +53,15 @@
   <div class="card"><h2>最近提交 <span class="badge" id="count">0</span></h2><div id="recent"></div></div>
   <div class="card"><h2>本周计划</h2><div id="planBox" class="small"></div></div>
   <div class="quickrow">
-    <a href="english.html">📘 英语</a>
-    <a href="compliance.html">🛡 合规</a>
-    <a href="records.html">📋 记录</a>
-    <a href="dashboard.html">📊 完整看板</a>
+    <a href="../english/index.html">📘 英语</a>
+    <a href="../compliance/index.html">🛡 合规</a>
+    <a href="records/index.html">📋 记录</a>
+    <a href="full.html">📊 完整看板</a>
   </div>
   <p class="small muted" style="margin-top:12px">英语/合规为云端实时数据；高数/C语言周测仍在本地，完整看板为最近一次快照。</p>
 </div>
 </div>
-<script src="auth.js"></script>
+<script src="../../auth.js"></script>
 <script>
 const SB_URL = "https://thtdzlvjgrhpzomyktlr.supabase.co";
 const SB_KEY = "sb_publishable_SR2kVXH0peBVONqTelCV-w_YFdnBXG2";
