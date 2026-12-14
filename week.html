@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>本周学习规划</title><link rel="stylesheet" href="style.css">
+<style>
+.week-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.week-meta div{background:#f8fafc;border-radius:10px;padding:10px 12px;font-size:13px}
+.week-meta b{color:#312e81}
+.day{border:1px solid #e5e7eb;border-radius:13px;padding:12px;margin:10px 0;background:#fff}
+.day.today{border-color:#818cf8;background:#f8faff}
+.day-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#312e81;font-size:14.5px}
+.day-date{font-weight:400;color:#6b7280;font-size:12px}
+.day-focus{font-size:12px;color:#6b7280;margin:3px 0 7px}
+.task{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #eef2f7;font-size:13px;line-height:1.65}
+.task:last-child{border-bottom:0}
+.task input{margin-top:4px}
+.task .sub{font-size:11px;color:#9ca3af;margin-left:4px}
+.done .task-text{text-decoration:line-through;color:#9ca3af}
+.progress{font-weight:700;color:#4338ca}
+@media(max-width:520px){.week-meta{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><h1>📅 本周学习规划</h1><p>12/14–12/20 · 计算机优先，其他期末轻量推进</p></div>
+
+<div class="card">
+  <h2>本周主线</h2>
+  <div class="week-meta">
+    <div><b>最优先</b><br>计算机与人工智能导论（12/28–31 考试）</div>
+    <div><b>轻量推进</b><br>宪法、习概、公基第1章</div>
+    <div><b>固定任务</b><br>周二英语、周三合规、本周3份作业</div>
+    <div><b>截止</b><br>作业本周日 12/20 23:59</div>
+  </div>
+  <p class="small muted" style="margin:8px 0 0">不标具体时刻；按当天第1、2、3段顺序，有空就开始。今天如果还没做 W3 周测，先补周测。</p>
+</div>
+
+<div class="card">
+  <h2>每日安排 <span id="weekProgress" class="progress">0/0</span></h2>
+  <div id="days"></div>
+</div>
+
+<div class="card small muted">本周计划是“最低完成线”，不是满课表；当天状态差就只做第一项，不要因为没做完而放弃。</div>
+<div class="card small"><a href="index.html">← 返回首页</a></div>
+</div>
+<script>
+const WEEK = {
+  days: [
+    {day:"周一", date:"12/14", focus:"周测补做 + 计算机起步", tasks:[
+      {id:"mon1", text:"W3 周测（已调整到 12/14）", sub:"90 分钟，先做；如果已做，跳到下一项"},
+      {id:"mon2", text:"计算机 WPS 任务1：成绩表", sub:"约 40 分钟"},
+      {id:"mon3", text:"公基第1章：结构与知识卡", sub:"约 15 分钟"}
+    ]},
+    {day:"周二", date:"12/15", focus:"英语 + 计算机客观题", tasks:[
+      {id:"tue1", text:"英语 EN-03 小测", sub:"固定 20:00，约 30–35 分钟"},
+      {id:"tue2", text:"计算机客观题 20 题", sub:"约 25 分钟"}
+    ]},
+    {day:"周三", date:"12/16", focus:"合规 + 计算机 WPS", tasks:[
+      {id:"wed1", text:"合规 CMP-03 打卡", sub:"固定 20:30，约 40 分钟"},
+      {id:"wed2", text:"计算机 WPS 任务2：销售统计", sub:"约 35 分钟"}
+    ]},
+    {day:"周四", date:"12/17", focus:"计算机 + 公基轻量", tasks:[
+      {id:"thu1", text:"计算机客观题 20 题 + 错题", sub:"约 30 分钟"},
+      {id:"thu2", text:"公基第2章：学科范畴框架", sub:"约 15 分钟"}
+    ]},
+    {day:"周五", date:"12/18", focus:"作业 A + 计算机", tasks:[
+      {id:"fri1", text:"作业 A（高数5题 + C语言1题）", sub:"约 40–60 分钟"},
+      {id:"fri2", text:"计算机 WPS 错点回看", sub:"约 20 分钟"}
+    ]},
+    {day:"周六", date:"12/19", focus:"作业 B + 计算机模拟", tasks:[
+      {id:"sat1", text:"作业 B", sub:"约 40–60 分钟"},
+      {id:"sat2", text:"计算机客观题限时 50 分钟", sub:"模拟考试客观题部分"}
+    ]},
+    {day:"周日", date:"12/20", focus:"作业截止 + 复盘", tasks:[
+      {id:"sun1", text:"作业 C（23:59 前）", sub:"约 40–60 分钟"},
+      {id:"sun2", text:"本周错题/未完成任务复盘", sub:"15 分钟"}
+    ]}
+  ]
+};
+const KEY='weekplan_20261214';
+const done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+function render(){
+  const today = new Date(); const monday = new Date('2026-12-14T00:00:00+08:00');
+  const diff = Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate()) - monday)/86400000);
+  let total=0;
+  document.getElementById('days').innerHTML = WEEK.days.map((d,i)=>{
+    const tasks = d.tasks.map(t=>{ total++; const checked=done.has(t.id); return `<label class="task ${checked?'done':''}"><input type="checkbox" data-id="${t.id}" ${checked?'checked':''}><span><span class="task-text">${t.text}</span><span class="sub">${t.sub||''}</span></span></label>`; }).join('');
+    return `<div class="day ${i===diff?'today':''}"><div class="day-head"><span>${d.day}${i===diff?' · 今天':''}</span><span class="day-date">${d.date}</span></div><div class="day-focus">${d.focus}</div>${tasks}</div>`;
+  }).join('');
+  document.getElementById('weekProgress').textContent = `${done.size}/${total}`;
+  document.querySelectorAll('#days input[type=checkbox]').forEach(cb=>{
+    cb.onchange=()=>{ const id=cb.dataset.id; cb.checked?done.add(id):done.delete(id); localStorage.setItem(KEY,JSON.stringify([...done])); render(); };
+  });
+}
+render();
+</script>
+</body></html>
