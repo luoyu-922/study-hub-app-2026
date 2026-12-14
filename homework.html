@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>每周作业</title><link rel="stylesheet" href="style.css">
+<style>
+.hw-card{border:1px solid #e5e7eb;border-radius:15px;padding:14px;margin:14px 0;background:#fff}
+.hw-card.done{border-color:#86efac;background:#f0fdf4}
+.hw-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px;color:#312e81}
+.done-label{font-size:12px;color:#6b7280;font-weight:400}
+.hw-sub{font-size:12px;color:#6b7280;margin:3px 0 8px}
+.hw-card h3{font-size:14px;margin:14px 0 6px;color:#4338ca}
+.hw-q{padding:8px 0;border-bottom:1px dashed #eef2f7}
+.qmeta{font-size:10.5px;color:#9ca3af}
+.stem{font-size:13px;line-height:1.75;margin-top:2px}
+.opts-text{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12.5px;color:#374151;margin-top:5px}
+.cstem{white-space:pre-wrap;font-size:12.5px;line-height:1.75;background:#f8fafc;border-radius:9px;padding:10px}
+details summary{cursor:pointer;color:#4338ca;font-weight:700;font-size:13px;margin-top:12px}
+.ans-row{border-top:1px dashed #eef2f7;padding:8px 0;font-size:12.5px;line-height:1.7}
+.ans-row pre{white-space:pre-wrap;background:#f8fafc;padding:8px;border-radius:8px;font-size:11.5px;overflow-wrap:anywhere}
+.reveal{border:0;background:#eef2ff;color:#3730a3;border-radius:8px;padding:8px 11px;font-size:12.5px;font-weight:700;margin-top:8px;cursor:pointer}
+@media(max-width:520px){.opts-text{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><h1>📝 每周作业</h1><p>高数 5 题 + C 语言 1 题 · 任选 3 天完成</p></div>
+
+<div class="card">
+  <div id="weekInfo"></div>
+  <div style="margin-top:10px;font-weight:700">完成进度：<span id="progress" class="badge">0/3</span></div>
+  <p class="small muted" style="margin:10px 0 0">做完把答案发回聊天窗口批改；参考答案只用于自检，不要先看。作业不计入周测总分。</p>
+</div>
+
+<div id="hwList"></div>
+<div class="card small"><a href="index.html">← 返回首页</a></div>
+</div>
+<script src="homework-data.js"></script>
+<script src="homework.js"></script>
+</body></html>
