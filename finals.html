@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>期末复习总览</title><link rel="stylesheet" href="style.css">
+<style>
+.final-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 15px;margin:11px 0;box-shadow:0 5px 16px rgba(15,23,42,.04)}
+.final-card:hover{border-color:#818cf8}
+.final-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.final-card b{font-size:16px;color:#111827}
+.final-card .date{font-size:12px;color:#4338ca;background:#eef2ff;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.final-card .desc{font-size:12.5px;color:#6b7280;line-height:1.7;margin-top:4px}
+.final-card .tags{margin-top:6px}
+.final-card.disabled{opacity:.65;cursor:not-allowed;background:#fafafa}
+.timeline{display:grid;gap:8px;margin-top:8px}
+.timeline div{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.7}
+.dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#4338ca;margin-top:7px}
+@media(max-width:520px){.final-card{padding:13px}}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 8px;font-size:10.5px;margin:3px 4px 0 0}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><h1>🎓 期末复习</h1><p>四门课汇总入口 · 计算机先考，其余三门 1 月 4–8 日</p></div>
+
+<div class="card">
+  <h2>考试时间线</h2>
+  <div class="timeline">
+    <div><span class="dot"></span><div><b>12 月 28–31 日</b> · 计算机与人工智能导论（机房闭卷，80 分钟）</div></div>
+    <div><span class="dot"></span><div><b>1 月 4–8 日</b> · 宪法学、习概、公安学基础理论（闭卷，具体待通知）</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>按课程进入</h2>
+  <a class="final-card" href="computer.html">
+    <div class="top"><b>💻 计算机与人工智能导论</b><span class="date">12/28–31</span></div>
+    <div class="desc">客观题 50 分 + WPS 表格操作 50 分；题库和两套操作任务。</div>
+    <div class="tags"><span class="tag">先学后练</span><span class="tag">WPS 操作</span></div>
+  </a>
+
+  <a class="final-card" href="constitution.html">
+    <div class="top"><b>⚖️ 宪法学</b><span class="date">1/4–8</span></div>
+    <div class="desc">导论+第1–4章知识卡、分题型题库、3 个案例分析；后续补第5–9章。</div>
+    <div class="tags"><span class="tag">知识卡</span><span class="tag">案例分析</span></div>
+  </a>
+
+  <a class="final-card" href="xigai.html">
+    <div class="top"><b>📕 习概</b><span class="date">1/4–8</span></div>
+    <div class="desc">导论学习样板：地图 → 知识块 → 即时检测 → 带做例题；后续补第1–4章和第5–17章。</div>
+    <div class="tags"><span class="tag">学习模式</span><span class="tag">先学后测</span></div>
+  </a>
+
+  <div class="final-card disabled">
+    <div class="top"><b>🛡 公安学基础理论</b><span class="date">1/4–8</span></div>
+    <div class="desc">等新教材和老师消息确认后再建题库；旧资料不直接使用。</div>
+    <div class="tags"><span class="tag">待补充</span></div>
+  </div>
+</div>
+
+<div class="card small muted">以后新增期末课程，都加到这个总页里，首页不再逐门增加卡片。</div>
+<div class="card small"><a href="index.html">← 返回首页</a></div>
+</div></body></html>
