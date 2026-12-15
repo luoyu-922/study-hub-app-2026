@@ -57,4 +57,4 @@ html,body{overflow-x:hidden;max-width:100%}.phrase{flex-wrap:wrap}.phrase span{m
 .tfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;line-height:1.02;font-size:.96em;font-style:normal}
 .tfrac .tnum{padding:0 .2em .05em;border-bottom:1px solid currentColor;text-align:center}
 .tfrac .tden{padding:.05em .2em 0;text-align:center}
-.exp{font-size:.96em;color:#1d4ed8;white-space:nowrap;vertical-align:baseline}
+.exp{font-size:.72em;color:inherit;white-space:nowrap;vertical-align:super;line-height:0}

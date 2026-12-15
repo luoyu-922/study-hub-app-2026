@@ -319,7 +319,14 @@ function fmtMathHTML(s, alreadyHtml){
     return '<span class="intop">[' + base + ']' + lims(lo, up) + '</span>';
   });
   t = t.replace(/\^(\[[^\]]*\]|\([^()]*\)|[A-Za-z0-9π∞+\-−]+)/g, function(m, e){
-    return '<span class="exp">^' + e + '</span>';
+    var inner = e;
+    if(inner.charAt(0) === '(' && inner.charAt(inner.length - 1) === ')') inner = inner.slice(1, -1);
+    inner = inner.replace(/\^(\[[^\]]*\]|\([^()]*\)|[A-Za-z0-9π∞+\-−]+)/g, function(m2, e2){
+      var inner2 = e2;
+      if(inner2.charAt(0) === '(' && inner2.charAt(inner2.length - 1) === ')') inner2 = inner2.slice(1, -1);
+      return '<sup class="exp">' + inner2 + '</sup>';
+    });
+    return '<sup class="exp">' + inner + '</sup>';
   });
   t = t.replace(/\u0001(\d+)\u0001/g, function(m, i){ return tags[+i] || ''; });
   return t;
