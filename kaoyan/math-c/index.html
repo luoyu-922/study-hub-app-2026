@@ -344,6 +344,11 @@ function fmtMathHTML(s, alreadyHtml){
     return '<span class="intlims"><span class="intup">' + clean(up) + '</span><span class="intlo">' + clean(lo) + '</span></span>';
   }
   t = wrapRadicals(t);
+  t = t.replace(/\blim\s*(?:\(([^()]*)\)|_\{([^{}]+)\}|_([A-Za-z0-9]))/g, function(m, a, b, c){
+    var sub = a || b || c || '';
+    return '<span class="limop">lim<span class="limsub">' + sub + '</span></span>';
+  });
+
   t = t.replace(/∫_(\[[^\]]+\]|\([^)]+\)|[^\s^_]+)\^(\[[^\]]+\]|\([^)]+\)|[^\s,，。;；<]+)/g, function(m, lo, up){
     return '<span class="intop">∫' + lims(lo, up) + '</span>';
   });

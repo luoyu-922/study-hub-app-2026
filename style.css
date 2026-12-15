@@ -62,3 +62,6 @@ html,body{overflow-x:hidden;max-width:100%}.phrase{flex-wrap:wrap}.phrase span{m
 .sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .08em;line-height:1.05;font-style:normal}
 .sqrt-sign{display:inline-flex;align-items:center;font-size:1.12em;line-height:1;padding-right:.02em}
 .sqrt-body{display:inline-block;border-top:1px solid currentColor;padding:.08em .16em 0 .08em;line-height:1.2}
+
+.limop{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .16em;white-space:nowrap}
+.limop .limsub{font-size:.66em;line-height:1;margin-top:.02em;display:block;text-align:center}
