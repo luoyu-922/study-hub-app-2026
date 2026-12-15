@@ -41,8 +41,7 @@
 <div class="card small muted">第一批先做导论样板；确认讲解深度后，再补第1–4章的学习页和练习。之后第5–17章。</div>
 <div class="card small"><a href="../index.html">← 返回首页</a></div>
 </div>
-<script src="../../data.js"></script>
-<script src="xigai.js"></script>
+<script src="../../content-loader.js" data-key="xigai" data-global="XIGAI_DATA" data-fallback="../../data.js" data-script="xigai.js"></script>
 <script>
 if (window.XIGAI_DATA) {
   document.getElementById('exampleQ').textContent = window.XIGAI_DATA.chapters[0].example.prompt;

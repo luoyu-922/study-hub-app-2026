@@ -40,8 +40,10 @@
 <div class="card small muted">本周计划是“最低完成线”，不是满课表；当天状态差就只做第一项，不要因为没做完而放弃。</div>
 <div class="card small"><a href="../../index.html">← 返回首页</a></div>
 </div>
+<script src="../../../content-loader.js" data-key="week" data-mode="week"></script>
 <script>
-const WEEK = {
+(async()=>{
+let WEEK = {
   "days": [
     {
       "day": "周一",
@@ -164,6 +166,13 @@ const WEEK = {
     }
   ]
 };
+
+  await new Promise(res=>{
+    if(window.__WEEK_READY__) return res();
+    window.addEventListener('weekready', res, {once:true});
+    setTimeout(res, 2500);
+  });
+  if(window.__WEEK__) WEEK = window.__WEEK__;
 const KEY='weekplan_20261214';
 const done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
 function render(){
@@ -180,5 +189,7 @@ function render(){
   });
 }
 render();
+
+})();
 </script>
 </body></html>
