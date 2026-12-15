@@ -8,24 +8,63 @@ function renderMap() {
 function renderCards() {
   $('cardsBox').innerHTML = P.cards.map((c, i) => `<details class="know"><summary><span class="badge">${esc(c.section)}</span>${esc(c.title)}</summary><div class="know-body">${esc(c.body)}</div><div class="points">${c.points.map(p => `<span class="tag">${esc(p)}</span>`).join('')}</div></details>`).join('');
 }
+function checkInputHtml(c, i) {
+  if (c.type === 'fill') return `<input class="check-input" id="check-${i}" placeholder="填写答案">`;
+  if (c.type === 'fill2') {
+    const parts = String(c.q).split('____');
+    return '<div class="fill2-q">' + parts.map((part, j) => esc(part) + (j < parts.length - 1 ? `<input class="check-input check-inline" id="check-${i}-${j}" placeholder="空${j + 1}">` : '')).join('') + '</div>';
+  }
+  if (c.type === 'judge') return `<div class="opts"><label class="opt"><input type="radio" name="check-${i}" value="对"><span>对</span></label><label class="opt"><input type="radio" name="check-${i}" value="错"><span>错</span></label></div>`;
+  return `<div class="opts">${c.options.map((o, j) => `<label class="opt"><input type="radio" name="check-${i}" value="${'ABCD'[j]}"><span>${'ABCD'[j]}. ${esc(o)}</span></label>`).join('')}</div>`;
+}
 function renderChecks() {
   $('checkBox').innerHTML = P.checks.map((c, i) => {
-    let input = '';
-    if (c.type === 'fill') input = `<input class="check-input" id="check-${i}" placeholder="填写答案">`;
-    else if (c.type === 'judge') input = `<div class="opts"><label class="opt"><input type="radio" name="check-${i}" value="对"><span>对</span></label><label class="opt"><input type="radio" name="check-${i}" value="错"><span>错</span></label></div>`;
-    else input = `<div class="opts">${c.options.map((o, j) => `<label class="opt"><input type="radio" name="check-${i}" value="${'ABCD'[j]}"><span>${'ABCD'[j]}. ${esc(o)}</span></label>`).join('')}</div>`;
-    return `<div class="check"><div class="check-q"><b>${i+1}.</b> ${esc(c.q)}</div>${input}<div class="check-result" id="result-${i}"></div></div>`;
+    let qHtml;
+    if (c.type === 'fill2') {
+      const parts = String(c.q).split('____');
+      qHtml = '<div class="check-q fill2-q"><b>' + (i + 1) + '.</b> ' + parts.map((part, j) => esc(part) + (j < parts.length - 1 ? `<input class="check-input check-inline" id="check-${i}-${j}" placeholder="空${j + 1}">` : '')).join('') + '</div>';
+    } else {
+      qHtml = `<div class="check-q"><b>${i + 1}.</b> ${esc(c.q)}</div>`;
+    }
+    const inputHtml = c.type === 'fill2' ? '' : checkInputHtml(c, i);
+    return `<div class="check">${qHtml}${inputHtml}<div class="check-result" id="result-${i}"></div></div>`;
   }).join('');
 }
+function normCheck(s) { return String(s == null ? '' : s).trim().replace(/\s/g, '').replace(/[，,。；;]/g, ''); }
 function gradeChecks() {
   let score = 0;
   P.checks.forEach((c, i) => {
-    let your = c.type === 'fill' ? ($(`check-${i}`).value || '').trim() : (document.querySelector(`input[name="check-${i}"]:checked`) || {}).value || '';
-    const correct = c.type === 'fill' ? your.replace(/\s/g, '') === String(c.answer).replace(/\s/g, '') : c.type === 'judge' ? your === (c.answer ? '对' : '错') : your === c.answer;
+    let correct = false;
+    let extra = '';
+    if (c.type === 'fill2') {
+      let all = true;
+      const answers = c.answers || [];
+      answers.forEach((ans, j) => {
+        const el = $(`check-${i}-${j}`);
+        const v = el ? el.value : '';
+        const accepts = (c.accepts && c.accepts[j]) || [ans];
+        const ok = accepts.some(a => normCheck(v) === normCheck(a));
+        if (!ok) all = false;
+        if (el) {
+          el.classList.toggle('check-bad', !ok);
+          el.classList.toggle('check-ok', ok);
+        }
+      });
+      correct = all;
+      if (!correct) extra = `<div class="small">参考答案：${answers.map(esc).join('；')}</div>`;
+    } else if (c.type === 'fill') {
+      const your = ($(`check-${i}`) || {}).value || '';
+      correct = normCheck(your) === normCheck(c.answer);
+      if (!correct) extra = `<div class="small">参考答案：${esc(c.answer)}</div>`;
+    } else {
+      const your = (document.querySelector(`input[name="check-${i}"]:checked`) || {}).value || '';
+      correct = c.type === 'judge' ? your === (c.answer ? '对' : '错') : your === c.answer;
+      if (!correct) extra = `<div class="small">参考答案：${esc(c.type === 'judge' ? (c.answer ? '对' : '错') : c.answer)}</div>`;
+    }
     if (correct) score++;
     const box = $(`result-${i}`);
     box.className = 'check-result ' + (correct ? 'ok' : 'bad');
-    box.innerHTML = (correct ? '✓ 正确' : '✗ 再想想') + (correct ? '' : `<div class="small">参考答案：${esc(c.type === 'judge' ? (c.answer ? '对' : '错') : c.answer)}</div>`) + `<div class="small muted">${esc(c.explain)}</div>`;
+    box.innerHTML = (correct ? '✓ 正确' : '✗ 再想想') + extra + `<div class="small muted">${esc(c.explain)}</div>`;
   });
   $('checkScore').textContent = `即时检测：${score} / ${P.checks.length}`;
 }
