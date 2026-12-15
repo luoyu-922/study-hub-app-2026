@@ -35,9 +35,41 @@ function fmtMathHTML(s, alreadyHtml){
     if(!fracOK(a, b)) return m;
     return '<span class="tfrac"><span class="tnum">' + clean(a) + '</span><span class="tden">' + clean(b) + '</span></span>';
   });
+
+  function wrapRadicals(txt){
+    var out = '', i = 0;
+    while(i < txt.length){
+      if(txt.charAt(i) !== '√'){ out += txt.charAt(i); i++; continue; }
+      var j = i + 1;
+      while(txt.charAt(j) === ' ') j++;
+      if(txt.charAt(j) === '('){
+        var depth = 0, k = j;
+        for(; k < txt.length; k++){
+          if(txt.charAt(k) === '(') depth++;
+          else if(txt.charAt(k) === ')'){ depth--; if(depth === 0) break; }
+        }
+        if(k < txt.length){
+          var inner = wrapRadicals(txt.slice(j + 1, k));
+          out += '<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">' + inner + '</span></span>';
+          i = k + 1;
+          continue;
+        }
+      }
+      var m = /^[A-Za-z0-9π∞]+(?:\^\([^)]*\)|\^[A-Za-z0-9]+)?/.exec(txt.slice(j));
+      if(m){
+        out += '<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">' + m[0] + '</span></span>';
+        i = j + m[0].length;
+      } else {
+        out += '√'; i++;
+      }
+    }
+    return out;
+  }
+
   function lims(lo, up){
     return '<span class="intlims"><span class="intup">' + clean(up) + '</span><span class="intlo">' + clean(lo) + '</span></span>';
   }
+  t = wrapRadicals(t);
   t = t.replace(/∫_(\[[^\]]+\]|\([^)]+\)|[^\s^_]+)\^(\[[^\]]+\]|\([^)]+\)|[^\s,，。;；<]+)/g, function(m, lo, up){
     return '<span class="intop">∫' + lims(lo, up) + '</span>';
   });

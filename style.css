@@ -58,3 +58,7 @@ html,body{overflow-x:hidden;max-width:100%}.phrase{flex-wrap:wrap}.phrase span{m
 .tfrac .tnum{padding:0 .2em .05em;border-bottom:1px solid currentColor;text-align:center}
 .tfrac .tden{padding:.05em .2em 0;text-align:center}
 .exp{font-size:.72em;color:inherit;white-space:nowrap;vertical-align:super;line-height:0}
+
+.sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .08em;line-height:1.05;font-style:normal}
+.sqrt-sign{display:inline-flex;align-items:center;font-size:1.12em;line-height:1;padding-right:.02em}
+.sqrt-body{display:inline-block;border-top:1px solid currentColor;padding:.08em .16em 0 .08em;line-height:1.2}
