@@ -5,17 +5,51 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 function fmtMathEscape(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmtMathHTML(s, alreadyHtml){
   var t = alreadyHtml ? String(s == null ? '' : s) : fmtMathEscape(s);
-  function clean(x){ return String(x).replace(/^\(|\)$/g, '').replace(/^\[|\]$/g, ''); }
-  function lims(lo, up){ return '<span class="intlims"><span class="intup">' + clean(up) + '</span><span class="intlo">' + clean(lo) + '</span></span>'; }
+  var tags = [];
+  if(alreadyHtml){
+    t = t.replace(/<[^>]+>/g, function(m){ tags.push(m); return '\u0001' + (tags.length - 1) + '\u0001'; });
+  }
+  var supMap = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, function(m){
+    var neg = m.indexOf('⁻') >= 0;
+    var digits = m.split('').filter(function(ch){ return supMap[ch] != null; }).map(function(ch){ return supMap[ch]; }).join('');
+    if(!digits) return m;
+    return '^' + (neg ? '(-' + digits + ')' : (digits.length === 1 ? digits : '(' + digits + ')'));
+  });
+  function clean(x){
+    x = String(x || '').trim();
+    if((x.charAt(0) === '(' && x.charAt(x.length - 1) === ')') || (x.charAt(0) === '[' && x.charAt(x.length - 1) === ']')) x = x.slice(1, -1);
+    return x.trim();
+  }
+  function fracOK(a, b){
+    var aa = clean(a), bb = clean(b);
+    if(!aa || !bb) return false;
+    if(/[\u4e00-\u9fff]/.test(aa + bb)) return false;
+    if(/^[A-Z]$/.test(aa) && /^[A-Z]$/.test(bb)) return false;
+    if(/^(true|false|and|or|not|yes|no|pass|fail)$/i.test(aa) || /^(true|false|and|or|not|yes|no|pass|fail)$/i.test(bb)) return false;
+    return true;
+  }
+  var ATOM = '(?:\\([^()]*\\)|\\[[^\\]]*\\]|[A-Za-z0-9π∞+\\-−][A-Za-z0-9π∞^()\\-−]*)';
+  var fracRe = new RegExp('(' + ATOM + ')\\s*/\\s*(' + ATOM + ')', 'g');
+  t = t.replace(fracRe, function(m, a, b){
+    if(!fracOK(a, b)) return m;
+    return '<span class="tfrac"><span class="tnum">' + clean(a) + '</span><span class="tden">' + clean(b) + '</span></span>';
+  });
+  function lims(lo, up){
+    return '<span class="intlims"><span class="intup">' + clean(up) + '</span><span class="intlo">' + clean(lo) + '</span></span>';
+  }
   t = t.replace(/∫_(\[[^\]]+\]|\([^)]+\)|[^\s^_]+)\^(\[[^\]]+\]|\([^)]+\)|[^\s,，。;；<]+)/g, function(m, lo, up){
     return '<span class="intop">∫' + lims(lo, up) + '</span>';
   });
   t = t.replace(/\[([^\]]+)\]_(\[[^\]]+\]|\([^)]+\)|[^\s^_]+)\^(\[[^\]]+\]|\([^)]+\)|[^\s,，。;；<]+)/g, function(m, base, lo, up){
     return '<span class="intop">[' + base + ']' + lims(lo, up) + '</span>';
   });
+  t = t.replace(/\^(\[[^\]]*\]|\([^()]*\)|[A-Za-z0-9π∞+\-−]+)/g, function(m, e){
+    return '<span class="exp">^' + e + '</span>';
+  });
+  t = t.replace(/\u0001(\d+)\u0001/g, function(m, i){ return tags[+i] || ''; });
   return t;
 }
-
 const KEY = 'homework_done_' + HW.week;
 
 function doneSet() {

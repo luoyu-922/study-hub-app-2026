@@ -53,3 +53,8 @@ html,body{overflow-x:hidden;max-width:100%}.phrase{flex-wrap:wrap}.phrase span{m
 .intop .intlims{display:inline-flex;flex-direction:column;justify-content:center;margin-left:.12em;font-size:.64em;line-height:1.03;vertical-align:middle}
 .intop .intup{display:block;text-align:left}
 .intop .intlo{display:block;text-align:left}
+
+.tfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;line-height:1.02;font-size:.96em;font-style:normal}
+.tfrac .tnum{padding:0 .2em .05em;border-bottom:1px solid currentColor;text-align:center}
+.tfrac .tden{padding:.05em .2em 0;text-align:center}
+.exp{font-size:.96em;color:#1d4ed8;white-space:nowrap;vertical-align:baseline}

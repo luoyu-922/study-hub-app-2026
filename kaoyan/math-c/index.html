@@ -135,6 +135,18 @@
   .subjbar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0;}
   .subjbar a{font-size:13px;color:var(--brand);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px;}
   @media (max-width:560px){.head-inner h1{font-size:16px;} .timer{font-size:18px;min-width:86px;} .card{padding:14px;}}
+
+.intop{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.1;font-style:normal}
+.intop .intlims{display:inline-flex;flex-direction:column;justify-content:center;margin-left:.12em;font-size:.64em;line-height:1.03;vertical-align:middle}
+.intop .intup{display:block;text-align:left}
+.intop .intlo{display:block;text-align:left}
+
+
+.tfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;line-height:1.02;font-size:.96em;font-style:normal}
+.tfrac .tnum{padding:0 .2em .05em;border-bottom:1px solid currentColor;text-align:center}
+.tfrac .tden{padding:.05em .2em 0;text-align:center}
+.exp{font-size:.96em;color:#1d4ed8;white-space:nowrap;vertical-align:baseline}
+
 </style>
 </head>
 <body class="prestart">
@@ -263,6 +275,55 @@ const state = {
 };
 
 function $(id){ return document.getElementById(id); }
+
+function fmtMathEscape(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtMathHTML(s, alreadyHtml){
+  var t = alreadyHtml ? String(s == null ? '' : s) : fmtMathEscape(s);
+  var tags = [];
+  if(alreadyHtml){
+    t = t.replace(/<[^>]+>/g, function(m){ tags.push(m); return '\u0001' + (tags.length - 1) + '\u0001'; });
+  }
+  var supMap = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, function(m){
+    var neg = m.indexOf('⁻') >= 0;
+    var digits = m.split('').filter(function(ch){ return supMap[ch] != null; }).map(function(ch){ return supMap[ch]; }).join('');
+    if(!digits) return m;
+    return '^' + (neg ? '(-' + digits + ')' : (digits.length === 1 ? digits : '(' + digits + ')'));
+  });
+  function clean(x){
+    x = String(x || '').trim();
+    if((x.charAt(0) === '(' && x.charAt(x.length - 1) === ')') || (x.charAt(0) === '[' && x.charAt(x.length - 1) === ']')) x = x.slice(1, -1);
+    return x.trim();
+  }
+  function fracOK(a, b){
+    var aa = clean(a), bb = clean(b);
+    if(!aa || !bb) return false;
+    if(/[\u4e00-\u9fff]/.test(aa + bb)) return false;
+    if(/^[A-Z]$/.test(aa) && /^[A-Z]$/.test(bb)) return false;
+    if(/^(true|false|and|or|not|yes|no|pass|fail)$/i.test(aa) || /^(true|false|and|or|not|yes|no|pass|fail)$/i.test(bb)) return false;
+    return true;
+  }
+  var ATOM = '(?:\\([^()]*\\)|\\[[^\\]]*\\]|[A-Za-z0-9π∞+\\-−][A-Za-z0-9π∞^()\\-−]*)';
+  var fracRe = new RegExp('(' + ATOM + ')\\s*/\\s*(' + ATOM + ')', 'g');
+  t = t.replace(fracRe, function(m, a, b){
+    if(!fracOK(a, b)) return m;
+    return '<span class="tfrac"><span class="tnum">' + clean(a) + '</span><span class="tden">' + clean(b) + '</span></span>';
+  });
+  function lims(lo, up){
+    return '<span class="intlims"><span class="intup">' + clean(up) + '</span><span class="intlo">' + clean(lo) + '</span></span>';
+  }
+  t = t.replace(/∫_(\[[^\]]+\]|\([^)]+\)|[^\s^_]+)\^(\[[^\]]+\]|\([^)]+\)|[^\s,，。;；<]+)/g, function(m, lo, up){
+    return '<span class="intop">∫' + lims(lo, up) + '</span>';
+  });
+  t = t.replace(/\[([^\]]+)\]_(\[[^\]]+\]|\([^)]+\)|[^\s^_]+)\^(\[[^\]]+\]|\([^)]+\)|[^\s,，。;；<]+)/g, function(m, base, lo, up){
+    return '<span class="intop">[' + base + ']' + lims(lo, up) + '</span>';
+  });
+  t = t.replace(/\^(\[[^\]]*\]|\([^()]*\)|[A-Za-z0-9π∞+\-−]+)/g, function(m, e){
+    return '<span class="exp">^' + e + '</span>';
+  });
+  t = t.replace(/\u0001(\d+)\u0001/g, function(m, i){ return tags[+i] || ''; });
+  return t;
+}
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmtClock(sec){
   sec = Math.max(0, Math.floor(sec));
@@ -294,6 +355,8 @@ function renderPaper(){
     sec.className = 'subject';
     sec.id = 'subj-' + subj.id;
     sec.innerHTML = '<div class="subject-head"><h2>'+esc(subj.name)+'</h2><span class="pts">'+subj.points+' 分 · '+subj.questions.length+' 题</span></div>';
+    const isMathSubj = subj.id === 'math';
+    const isMathSubj = subj.id === 'math';
     subj.questions.forEach((q, idx)=>{
       globalNo++;
       const card = document.createElement('div');
@@ -310,13 +373,13 @@ function renderPaper(){
         + '<span class="stars" title="难度">'+stars+'</span>'
         + '<span class="qmark" id="mark-'+q.id+'"></span>'
         + '</div>'
-        + '<div class="stem">'+q.stem_html+'</div>';
+        + '<div class="stem">'+(isMathSubj ? fmtMathHTML(q.stem_html, true) : q.stem_html)+'</div>';
 
       if(q.type === 'choice'){
         html += '<div class="options">';
         q.options.forEach((opt, i)=>{
           const letter = 'ABCD'[i];
-          html += '<label class="opt" data-qid="'+q.id+'"><input type="radio" name="'+q.id+'" value="'+letter+'" data-qid="'+q.id+'"><span>'+esc(opt)+'</span></label>';
+          html += '<label class="opt" data-qid="'+q.id+'"><input type="radio" name="'+q.id+'" value="'+letter+'" data-qid="'+q.id+'"><span>'+(isMathSubj ? fmtMathHTML(opt, false) : esc(opt))+'</span></label>';
         });
         html += '</div>';
       } else if(q.type === 'fill'){
@@ -430,11 +493,7 @@ function insertAtCursor(ta, text){
 }
 function normalizeMath(text){
   let t = String(text == null ? '' : text);
-  const sup = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ'};
-  const sub = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','n':'ₙ'};
-  t = t.replace(/\^\{?([0-9n])\}?/g, (m, d)=>sup[d] || d);
-  t = t.replace(/_\{?([0-9n])\}?/g, (m, d)=>sub[d] || d);
-  t = t.replace(/->/g, '→').replace(/<-/g, '←').replace(/>=/g, '≥').replace(/<=/g, '≤').replace(/!=/g, '≠');
+    t = t.replace(/->/g, '→').replace(/<-/g, '←').replace(/>=/g, '≥').replace(/<=/g, '≤').replace(/!=/g, '≠');
   t = t.replace(/\bsqrt\b/gi, '√').replace(/\bpi\b/gi, 'π').replace(/\btheta\b/gi, 'θ')
        .replace(/\bxi\b/gi, 'ξ').replace(/\bepsilon\b/gi, 'ε').replace(/\blambda\b/gi, 'λ')
        .replace(/\bsigma\b/gi, 'σ').replace(/\bDelta\b/g, 'Δ').replace(/\bint\b/gi, '∫')
@@ -444,7 +503,7 @@ function normalizeMath(text){
 function updatePreview(qid){
   const ta = document.querySelector('#paper textarea[data-qid="'+qid+'"]');
   const pv = document.getElementById('preview-'+qid);
-  if(ta && pv) pv.textContent = '预览：' + normalizeMath(ta.value);
+  if(ta && pv) pv.innerHTML = '预览：' + fmtMathHTML(normalizeMath(ta.value), false);
 }
 
 /* ---------- 数学输入法（符号键盘 + 候选栏） ---------- */
@@ -749,6 +808,8 @@ function renderReview(){
   let html = '';
   QUIZ.subjects.forEach(subj=>{
     html += '<div class="subject-head" style="margin-top:18px"><h2>'+esc(subj.name)+'</h2></div>';
+    const isMathSubj = subj.id === 'math';
+    const isMathSubj = subj.id === 'math';
     subj.questions.forEach(q=>{
       idx++;
       const user = ans[q.id];
@@ -770,8 +831,8 @@ function renderReview(){
         + '<div class="ans-label">你的答案</div>'
         + '<div class="note" style="white-space:pre-wrap">'+esc(userText)+'</div>'
         + '<div class="ans-label">'+(isObj?'正确答案':'参考答案')+'</div>'
-        + '<div class="note" style="white-space:pre-wrap">'+esc(q.answer_display || '—')+'</div>'
-        + (q.solution_html ? '<div class="ans-label">解析</div><div class="stem">'+q.solution_html+'</div>' : '')
+        + '<div class="note" style="white-space:pre-wrap">'+(isMathSubj ? fmtMathHTML(q.answer_display || '—', false) : (isMathSubj ? fmtMathHTML(q.answer_display || '—', false) : esc(q.answer_display || '—')))+'</div>'
+        + (q.solution_html ? '<div class="ans-label">解析</div><div class="stem">'+(isMathSubj ? fmtMathHTML(q.solution_html, true) : q.solution_html)+'</div>' : '')
         + (q.error_hint ? '<div class="note">⚠ 易错点：'+esc(q.error_hint)+'</div>' : '')
         + '</div>';
     });
