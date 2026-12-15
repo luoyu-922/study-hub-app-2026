@@ -54,7 +54,8 @@ function gradeChecks() {
       if (!correct) extra = `<div class="small">参考答案：${answers.map(esc).join('；')}</div>`;
     } else if (c.type === 'fill') {
       const your = ($(`check-${i}`) || {}).value || '';
-      correct = normCheck(your) === normCheck(c.answer);
+      const accepts = c.accepts || [c.answer];
+      correct = accepts.some(a => normCheck(your) === normCheck(a));
       if (!correct) extra = `<div class="small">参考答案：${esc(c.answer)}</div>`;
     } else {
       const your = (document.querySelector(`input[name="check-${i}"]:checked`) || {}).value || '';
