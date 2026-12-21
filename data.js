@@ -1556,9 +1556,9 @@ window.STUDY_DATA = {
     ]
   },
   "homework": {
-    "week": 2,
-    "date": "2026-12-14",
-    "deadline": "2026-12-20 23:59",
+    "week": 3,
+    "date": "2026-12-21",
+    "deadline": "2026-12-27 23:59",
     "assignments": [
       {
         "id": "A",
@@ -1632,6 +1632,26 @@ window.STUDY_DATA = {
           "points": 15,
           "stem": "编程题：输入一个整数 t（0 ≤ t ≤ 86399），表示从 0 点 0 分 0 秒开始经过的秒数，请把它换算成“时:分:秒”的形式输出。\n\n输入格式：一个整数 t。\n\n输出格式：共 8 个字符，形如 hh:mm:ss；时、分、秒都固定为两位，不足两位时前面补字符 0；最后换行。\n\n例如：输入 3725，输出 01:02:05（3725 秒 = 1 小时 2 分 5 秒）。"
         },
+        "review": [
+          {
+            "id": "MATH-INT-005",
+            "kp": "INT-04",
+            "type": "calc",
+            "difficulty": 3,
+            "points": 15,
+            "stem": "求不定积分 ∫ 1/(x² − 1) dx。",
+            "options": []
+          },
+          {
+            "id": "C-TYPE-003",
+            "kp": "TYPE-02",
+            "type": "code_read",
+            "difficulty": 2,
+            "points": 10,
+            "stem": "阅读下面程序，写出它的完整运行输出（注意每个 printf 格式串末尾的空格和换行）：\n```c\n#include <stdio.h>\nint main(void)\n{\n    int a = 5, b = 2, c = 8;\n    int i = 3, j = 4;\n    int x, r;\n\n    x = a++ + b;\n    printf(\"%d \", x);\n    x = a-- - c / 3;\n    printf(\"%d \", x);\n    x = (a + b) * c / 4;\n    printf(\"%d \", x);\n    x = a % b * 3;\n    printf(\"%d\\n\", x);\n\n    r = (i > j) && (++i > 0);\n    printf(\"%d %d\\n\", r, i);\n    return 0;\n}\n```",
+            "options": []
+          }
+        ],
         "mathAnswers": [
           {
             "id": "MATH-MVT-001",
@@ -1663,7 +1683,19 @@ window.STUDY_DATA = {
           "id": "C-CTRL-005",
           "answer": "#include <stdio.h>\nint main(void)\n{\n    int t, h, m, s;\n\n    scanf(\"%d\", &t);\n    h = t / 3600;\n    m = t % 3600 / 60;\n    s = t % 60;\n    printf(\"%02d:%02d:%02d\\n\", h, m, s);\n    return 0;\n}",
           "solution": "思路：1 小时 = 3600 秒，1 分 = 60 秒。所以小时数 h = t / 3600（整数除法）；剩下的秒数 t % 3600 中包含的整分钟数 m = t % 3600 / 60；秒数 s = t % 60。输出时每个数都用 %02d 控制为两位、不足两位前面补 0，用冒号分隔，最后换行。\n\n完整参考程序：\n```c\n#include <stdio.h>\nint main(void)\n{\n    int t, h, m, s;\n\n    scanf(\"%d\", &t);\n    h = t / 3600;\n    m = t % 3600 / 60;\n    s = t % 60;\n    printf(\"%02d:%02d:%02d\\n\", h, m, s);\n    return 0;\n}\n```\n\n例如输入 3725：h = 3725 / 3600 = 1，余 125 秒，m = 125 / 60 = 2，s = 3725 % 60 = 5，输出 01:02:05；输入 0 输出 00:00:00；输入 86399 输出 23:59:59。"
-        }
+        },
+        "reviewAnswers": [
+          {
+            "id": "MATH-INT-005",
+            "answer": "(1/2)ln|(x − 1)/(x + 1)| + C",
+            "solution": "1/(x²−1) = 1/[(x−1)(x+1)] = (1/2)[1/(x−1) − 1/(x+1)]。\n所以原式 = (1/2)(ln|x−1| − ln|x+1|) + C = (1/2)ln|(x−1)/(x+1)| + C。"
+          },
+          {
+            "id": "C-TYPE-003",
+            "answer": "7 4 14 3\n0 3\n",
+            "solution": "（1）初始 a = 5，b = 2，c = 8。执行 x = a++ + b：a++ 先取 a 的当前值 5，再把 a 自增为 6，所以 x = 5 + 2 = 7，第一个 printf 输出 7 和一个空格。\n\n（2）此时 a = 6。执行 x = a-- - c / 3：a-- 先取 6，随后 a 变为 5；c / 3 = 8 / 3 = 2（整数除法），所以 x = 6 − 2 = 4，输出 4 和一个空格。\n\n（3）此时 a = 5、b = 2、c = 8。x = (a + b) * c / 4 = 7 * 8 / 4 = 56 / 4 = 14，输出 14 和一个空格。\n\n（4）x = a % b * 3 = (5 % 2) * 3 = 1 * 3 = 3，输出 3 并换行。第一行输出为：7 4 14 3\n\n（5）i = 3、j = 4。i > j 为假（值为 0），&& 具有短路特性，右边的 ++i 不再计算，i 仍为 3，r = 0，输出 0 3 并换行。\n\n所以完整输出共两行：第一行是 7 4 14 3，第二行是 0 3，末尾还有一个换行。"
+          }
+        ]
       },
       {
         "id": "B",
@@ -1727,6 +1759,26 @@ window.STUDY_DATA = {
           "points": 15,
           "stem": "编程题：数据校验中的简单奇偶校验。\n\n输入格式：第一行一个整数 n（1 ≤ n ≤ 100）；第二行 n 个整数（每个在 0 ~ 255 之间）。\n\n请计算这 n 个数的按位异或和 s（初值为 0，依次与每个数做异或运算）。\n\n输出格式：\n- 第一行输出 s 的十进制值；\n- 第二行输出校验结果：若 s 等于 0 输出 CHECK_OK，否则输出 CHECK_FAIL；\n- 每行末尾换行。"
         },
+        "review": [
+          {
+            "id": "C-ARR-003",
+            "kp": "ARR-01",
+            "type": "code_write",
+            "difficulty": 2,
+            "points": 15,
+            "stem": "编程题：输入 n 个整数存入数组（1 ≤ n ≤ 50），求这组数的最大值与最小值之差并输出。\n\n输入格式：第一行一个整数 n；第二行 n 个整数（用空格分隔）。\n\n输出格式：一行，输出最大值减最小值的差，末尾换行。\n\n例如：输入 5 与 3 9 2 7 5，输出 7（9 − 2 = 7）。",
+            "options": []
+          },
+          {
+            "id": "MATH-APP-002",
+            "kp": "APP-01",
+            "type": "calc",
+            "difficulty": 2,
+            "points": 12,
+            "stem": "求函数 f(x) = x³ − 3x + 1 的单调区间与极值。",
+            "options": []
+          }
+        ],
         "mathAnswers": [
           {
             "id": "MATH-DER-004",
@@ -1758,7 +1810,19 @@ window.STUDY_DATA = {
           "id": "C-CTRL-007",
           "answer": "#include <stdio.h>\nint main(void)\n{\n    int n, i, x, s = 0;\n\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++)\n    {\n        scanf(\"%d\", &x);\n        s ^= x;\n    }\n    printf(\"%d\\n\", s);\n    if (s == 0)\n        printf(\"CHECK_OK\\n\");\n    else\n        printf(\"CHECK_FAIL\\n\");\n    return 0;\n}",
           "solution": "思路：用循环读入 n 个数，维护异或和 s（初值 0），每读入一个数 x 就执行 s = s ^ x。循环结束后先输出 s 的十进制值，再判断 s 是否为 0，分别输出 CHECK_OK 或 CHECK_FAIL。\n\n完整参考程序：\n```c\n#include <stdio.h>\nint main(void)\n{\n    int n, i, x, s = 0;\n\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++)\n    {\n        scanf(\"%d\", &x);\n        s ^= x;\n    }\n    printf(\"%d\\n\", s);\n    if (s == 0)\n        printf(\"CHECK_OK\\n\");\n    else\n        printf(\"CHECK_FAIL\\n\");\n    return 0;\n}\n```\n\n例：输入 3 与 10 20 30，s = 10 ^ 20 ^ 30 = 0，输出 0 与 CHECK_OK；输入 2 与 5 6，s = 3，输出 3 与 CHECK_FAIL。"
-        }
+        },
+        "reviewAnswers": [
+          {
+            "id": "C-ARR-003",
+            "answer": "#include <stdio.h>\nint main(void)\n{\n    int n, i, a[50], mx, mn;\n\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n\n    mx = a[0];\n    mn = a[0];\n    for (i = 1; i < n; i++)\n    {\n        if (a[i] > mx)\n            mx = a[i];\n        if (a[i] < mn)\n            mn = a[i];\n    }\n    printf(\"%d\\n\", mx - mn);\n    return 0;\n}",
+            "solution": "思路：先把 n 个数读入数组 a，用 mx、mn 分别记录最大值与最小值（初值都取 a[0]），再从 a[1] 开始遍历数组：遇到更大的更新 mx，遇到更小的更新 mn。最后输出 mx − mn。\n\n完整参考程序：\n```c\n#include <stdio.h>\nint main(void)\n{\n    int n, i, a[50], mx, mn;\n\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++)\n        scanf(\"%d\", &a[i]);\n\n    mx = a[0];\n    mn = a[0];\n    for (i = 1; i < n; i++)\n    {\n        if (a[i] > mx)\n            mx = a[i];\n        if (a[i] < mn)\n            mn = a[i];\n    }\n    printf(\"%d\\n\", mx - mn);\n    return 0;\n}\n```\n\n例：输入 n = 5，数组为 3 9 2 7 5，mx = 9、mn = 2，输出 7。"
+          },
+          {
+            "id": "MATH-APP-002",
+            "answer": "单调增区间 (−∞, −1) 和 (1, +∞)，单调减区间 (−1, 1)；极大值 f(−1) = 3，极小值 f(1) = −1",
+            "solution": "f(x) 的定义域为 (−∞, +∞)。求导得 f′(x) = 3x² − 3 = 3(x − 1)(x + 1)，令 f′(x) = 0 得驻点 x = −1 与 x = 1。当 x < −1 时 f′(x) > 0；当 −1 < x < 1 时 f′(x) < 0；当 x > 1 时 f′(x) > 0。所以 f(x) 在 (−∞, −1) 与 (1, +∞) 内单调递增，在 (−1, 1) 内单调递减。因此 f(x) 在 x = −1 处取得极大值 f(−1) = (−1)³ − 3·(−1) + 1 = 3；在 x = 1 处取得极小值 f(1) = 1³ − 3·1 + 1 = −1。"
+          }
+        ]
       },
       {
         "id": "C",
@@ -1832,6 +1896,17 @@ window.STUDY_DATA = {
           "points": 15,
           "stem": "编程题：利用公式\n\nπ/4 = 1 − 1/3 + 1/5 − 1/7 + 1/9 − …\n\n计算 π 的近似值。要求从第 1 项开始逐项累加，当某一项的绝对值小于 10⁻⁶ 时停止（该项不累加），即只累加绝对值不小于 10⁻⁶ 的项。\n\n输入格式：无输入。\n\n输出格式：输出 π 的近似值，保留 6 位小数并换行。\n\n提示：可以用一个变量保存当前项的绝对值，另一个变量保存当前项的符号（+1 或 −1），分母每次增加 2。"
         },
+        "review": [
+          {
+            "id": "C-CTRL-003",
+            "kp": "CTRL-04",
+            "type": "code_read",
+            "difficulty": 3,
+            "points": 12,
+            "stem": "阅读下面程序，写出它的完整运行输出：\n```c\n#include <stdio.h>\nint main(void)\n{\n    int i, j, s = 0;\n\n    for (i = 1; i <= 3; i++)\n    {\n        for (j = 1; j <= 4; j++)\n        {\n            if (j == 2)\n                continue;\n            if (i * j > 6)\n                break;\n            s += i * j;\n        }\n    }\n    printf(\"%d\\n\", s);\n    return 0;\n}\n```",
+            "options": []
+          }
+        ],
         "mathAnswers": [
           {
             "id": "MATH-DEF-002",
@@ -1863,7 +1938,14 @@ window.STUDY_DATA = {
           "id": "C-CTRL-006",
           "answer": "#include <stdio.h>\nint main(void)\n{\n    double sum = 0.0;\n    double t = 1.0;\n    int n = 1;\n    int sign = 1;\n\n    while (t >= 1e-6)\n    {\n        sum += sign * t;\n        n += 2;\n        sign = -sign;\n        t = 1.0 / n;\n    }\n    printf(\"%.6f\\n\", 4 * sum);\n    return 0;\n}",
           "solution": "思路：π/4 的每一项分母是奇数 1, 3, 5, 7, …，符号正负交替。用 double 型变量 t 保存当前项的绝对值，int 型变量 n 保存当前项的分母，int 型变量 sign 保存当前项的符号，double 型变量 sum 保存累加和。初始 t = 1.0、n = 1、sign = 1。每轮循环先把 sign * t 累加到 sum，然后分母 n 加 2、sign 取反，再把 t 更新为 1.0 / n；当某一项绝对值 t < 10⁻⁶ 时循环结束，由于循环条件写在前面，这一项不会被累加。最后 π 的近似值为 4 * sum，用 %.6f 输出并换行。\n\n完整参考程序：\n```c\n#include <stdio.h>\nint main(void)\n{\n    double sum = 0.0;\n    double t = 1.0;\n    int n = 1;\n    int sign = 1;\n\n    while (t >= 1e-6)\n    {\n        sum += sign * t;\n        n += 2;\n        sign = -sign;\n        t = 1.0 / n;\n    }\n    printf(\"%.6f\\n\", 4 * sum);\n    return 0;\n}\n```\n\n程序输出 π 的近似值，约为 3.14159（保留 6 位小数）。"
-        }
+        },
+        "reviewAnswers": [
+          {
+            "id": "C-CTRL-003",
+            "answer": "19\n",
+            "solution": "外层 i 取 1、2、3，内层 j 取 1 到 4。continue 跳过本轮剩余语句（所以 j = 2 时不会累加 i * j）；break 只跳出当前所在的内层循环，不影响外层循环。逐项累加过程：\n\ni = 1：j = 1 时 s = 0 + 1 = 1；j = 2 被 continue 跳过；j = 3 时 1 * 3 = 3 ≤ 6，s = 1 + 3 = 4；j = 4 时 1 * 4 = 4 ≤ 6，s = 4 + 4 = 8。\n\ni = 2：j = 1 时 s = 8 + 2 = 10；j = 2 被 continue 跳过；j = 3 时 2 * 3 = 6，不满足 6 > 6，仍要累加，s = 10 + 6 = 16；j = 4 时 2 * 4 = 8 > 6，执行 break 跳出内层循环。\n\ni = 3：j = 1 时 s = 16 + 3 = 19；j = 2 被 continue 跳过；j = 3 时 3 * 3 = 9 > 6，执行 break 跳出内层循环。\n\n外层循环结束后 s = 19，所以程序输出 19 并换行。"
+          }
+        ]
       }
     ]
   },
