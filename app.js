@@ -38,17 +38,14 @@ async function api(path, opts){
   }
   if(path === '/api/submit'){
     const body = JSON.parse(opts.body || '{}');
-    const result = grade(body.type, body.item_id, body.answers || []);
-    if(!result) throw new Error('找不到对应题目');
-    const created = new Date().toISOString();
-    const r = await window.studyAuth.authFetch(SB_URL + '/rest/v1/submissions', {
+    const r = await window.studyAuth.authFetch(SB_URL + '/rest/v1/rpc/grade_and_submit', {
       method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Prefer': 'return=representation'},
-      body: JSON.stringify({type: body.type, item_id: body.item_id, answers: body.answers || [], score: result.score, total: result.total, created_at: created})
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({p_type: body.type, p_item_id: body.item_id, p_answers: body.answers || []})
     });
     const j = await r.json();
     if(!r.ok) throw new Error(j.message || ('提交失败 ' + r.status));
-    return {ok: true, score: result.score, total: result.total, details: result.details, created_at: created};
+    return {ok: true, score: j.score, total: j.total, details: j.details, created_at: j.created_at};
   }
   throw new Error('未知接口：' + path);
 }
