@@ -141,7 +141,7 @@ function renderCompliance(){
 }
 async function renderRecords(){
   const app = $('app');
-  app.innerHTML = '<div class="card"><h2>提交记录</h2><div class="muted">需要访问码；显示最近 100 条。</div><div id="out"></div></div>';
+  app.innerHTML = '<div class="card"><h2>提交记录</h2><div class="muted">需要登录；显示最近 100 条。</div><div id="out"></div></div>';
   try {
     const j = await api('/api/records');
     const rows = (j.records || []).map(x => '<tr><td>' + esc(x.created_at) + '</td><td>' + esc(x.type === 'english' ? '英语' : '合规') + '</td><td>' + esc(x.item_id) + '</td><td>' + esc(x.score) + '/' + esc(x.total) + '</td></tr>').join('');
