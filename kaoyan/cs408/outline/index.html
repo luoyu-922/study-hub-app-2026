@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>考研大纲</title><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../outline.css"></head>
+<body><div class="wrap">
+<div class="hero"><h1 id="heroTitle">考研大纲</h1><p id="heroSub">正在加载…</p><div class="hero-stats" id="heroStats"><span>正在加载…</span></div></div>
+
+<div class="card small muted note-bar">这里是考研大纲线：只放考研范围；当前阶段按三年路线图。</div>
+
+<div class="card small outline-nav" id="outlineNav">
+  <span class="outline-nav-label">考研大纲：</span>
+  <a href="../../politics/" data-outline="politics">政治</a>
+  <a href="../../english/outline/" data-outline="english">英语一</a>
+  <a href="../../math/outline/" data-outline="math1">数学一</a>
+  <a href="../../cs408/outline/" data-outline="cs408">408</a>
+</div>
+
+<div class="card">
+  <h2 id="structureTitle">试卷结构</h2>
+  <div class="struct-grid" id="structureGrid"></div>
+  <p class="structure-note" id="structureNote"></p>
+</div>
+
+<div class="card"><h2>当前进度 &amp; 下一步</h2><ul class="progress-list" id="progressBox"></ul></div>
+
+<div class="card">
+  <h2>大纲模块</h2>
+  <p class="small muted" style="margin:0 0 6px">点模块查看大纲考点、考法和当前阶段。</p>
+  <div class="module-nav" id="moduleNav"></div>
+</div>
+
+<div id="moduleView"><div class="card"><p class="small muted">正在加载大纲…</p></div></div>
+
+<div class="card small"><a href="../../index.html">← 返回考研主线</a><span id="practiceSep">　·　</span><a id="practiceLink" href="#">练习入口</a></div>
+<div class="card small muted" id="referenceNote"></div>
+</div>
+<script src="../../outline.js" data-subject="cs408" data-data="../../outline-data.json"></script>
+</body></html>
