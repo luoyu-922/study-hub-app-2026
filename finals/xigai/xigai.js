@@ -59,6 +59,7 @@ function showExample() {
 renderMap();
 renderSections();
 renderChecks();
+$('exampleQ').textContent = chapter.example.prompt;
 $('gradeChecks').onclick = gradeChecks;
 $('exampleBtn').onclick = showExample;
 $('exampleAnswer').innerHTML = `<div><b>答题步骤：</b><ol>${chapter.example.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div><div style="margin-top:6px"><b>参考框架：</b>${esc(chapter.example.answer)}</div><div class="small muted" style="margin-top:6px">先自己按“是什么—为什么—怎么做—结论”写一遍，再展开。</div>`;
