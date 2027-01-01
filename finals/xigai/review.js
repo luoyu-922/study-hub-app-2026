@@ -266,7 +266,7 @@
   }
 
   function showError() {
-    $('chapterView').innerHTML = '<div class="card"><h2>复习主线加载失败</h2>' +
+    $('chapterView').innerHTML = '<div class="card"><h2>期末复习加载失败</h2>' +
       '<p class="small muted">可能是网络或缓存问题，请重试。</p>' +
       '<button type="button" class="btn" id="retryLoad">重新加载</button></div>';
     $('notFocus').innerHTML = '';
