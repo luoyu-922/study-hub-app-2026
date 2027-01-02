@@ -43,6 +43,24 @@
 .trap-list{margin:6px 0 0;padding:0;list-style:none}
 .trap-list li{font-size:12.8px;line-height:1.75;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 10px;margin:7px 0;color:#854d0e}
 .trap-list b{color:#78350f}
+/* case-study-start */
+.case-box{border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff;margin-top:8px}
+.case-tag{display:inline-block;font-size:10.5px;color:#92400e;background:#fef3c7;border-radius:999px;padding:2px 8px;margin-bottom:6px}
+.case-title{font-weight:800;color:#312e81;font-size:14px;margin:2px 0 6px}
+.case-material{font-size:13px;line-height:1.8;color:#374151;background:#f8fafc;border-radius:8px;padding:9px 11px;margin:6px 0}
+.case-q{font-size:13px;line-height:1.8;color:#111827;margin:8px 0}
+.case-q div{margin:2px 0}
+.case-details{border:1px solid #c7d2fe;border-radius:10px;margin-top:8px;overflow:hidden}
+.case-details>summary{list-style:none;cursor:pointer;padding:10px 36px 10px 12px;font-size:13px;font-weight:700;color:#3730a3;background:#f8faff;position:relative}
+.case-details>summary::-webkit-details-marker{display:none}
+.case-details>summary::after{content:"＋";position:absolute;right:12px;top:9px;color:#6b7280;font-weight:700}
+.case-details[open]>summary::after{content:"－"}
+.case-answer{padding:10px 12px 12px;border-top:1px dashed #eef2f7}
+.case-answer p{font-size:12.8px;line-height:1.8;margin:5px 0;color:#374151}
+.case-answer h4{font-size:13px;margin:10px 0 3px;color:#312e81}
+.case-answer b{color:#1f2937}
+@media(max-width:520px){.case-material,.case-q{font-size:12.7px}.case-answer p{font-size:12.6px}}
+/* case-study-end */
 /* fill-test-start */
 .fill-list{display:grid;gap:8px;margin-top:8px}
 .fill-item{border:1px solid #e5e7eb;border-radius:10px;background:#fff;margin:0;overflow:hidden}
@@ -76,7 +94,7 @@
   <h2>怎么用这页</h2>
   <p class="small muted" style="margin-top:0">老师重点章，先背“考前速记”和结构，再按分组过 24 个名词解释，最后用 4 道思考题默写答题框架。考前最后一轮只看速记、名解关键词和思考题。</p>
   <div class="toc">
-    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a><a href="#fill-test">填空自测</a>
+    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a><a href="#case-study">案例分析</a><a href="#fill-test">填空自测</a>
   </div>
 </div>
 
@@ -357,6 +375,39 @@
     <li><b>“约定” ≠ 随意：</b>约定公安客体的确定仍需小共同体集体讨论、长期互动达成共识，履行内部讨论和公示，并非随意而定；只是程序不如法定严格、缺乏国家强制力保障。</li>
   </ul>
 </div>
+
+
+<!-- case-study-start -->
+<div class="card" id="case-study">
+  <h2>案例分析 <span class="count">1</span></h2>
+  <p class="small muted" style="margin-top:0">案例题先自己写，再展开对照。答题提示：先亮知识点，再结合材料逐条分析，最后总结或提对策；不要只抄材料或只背理论。以下为复习编写的情境案例（非真实事件）。</p>
+  <div class="case-box">
+    <div class="case-tag">情境案例 · 复习编写（非真实事件）</div>
+    <div class="case-title">案例分析：从“小区不文明”到“高空抛物罪”</div>
+    <div class="case-material"><b>材料：</b>某小区曾多次发生高空抛掷垃圾、杂物的事件。起初，居民在业主群里强烈谴责，物业和居委会制定居民公约、张贴提示、上门劝导，形成了“禁止高空抛物”的小共同体规范。但抛物现象仍时有发生，一位老人险些被坠落的花盆砸伤。此后，公安机关依法介入调查取证，社区在民警指导下开展法治宣传，明确高空抛物情节严重的可能构成犯罪。居民逐渐认识到，高空抛物不只是“小区里的不文明行为”，而是可能危害公共安全、需要承担法律责任的违法行为。</div>
+    <div class="case-q"><b>问题：</b>
+      <div>1. 结合材料，说明高空抛物为什么能成为公安客体，并分析其构成要素。</div>
+      <div>2. 材料中的高空抛物治理体现了怎样的规范转化？请结合法定公安客体与约定公安客体的关系加以分析。</div>
+      <div>3. 结合公安客体的发展演化，谈谈社区应如何防范此类风险。</div>
+    </div>
+    <details class="case-details">
+      <summary>先自己写，再看考点 · 答题框架 · 参考要点</summary>
+      <div class="case-answer">
+        <p><b>涉及考点：</b><span class="tag">公安客体的含义与特性</span><span class="tag">公安客体的构成要素（事实/价值/规范）</span><span class="tag">法定公安客体与约定公安客体</span><span class="tag">法定与约定的相互转化</span><span class="tag">公安客体的发展演化与源头治理</span></p>
+        <h4>答题框架</h4>
+        <p>① 定性：公安客体是公安实践的对象，是特定时空条件下威胁治安秩序和公共安全的各类对象的集合，既包括危害行为，也包括特定物品、信息、场所等。高空抛物直接威胁不特定多数人的人身、财产安全和社会公共秩序，属于公安客体。</p>
+        <p>② 三要素：事实要素是基础——抛物行为客观存在、多次发生、可重复、能被居民感知；价值要素是核心——居民对抛物行为的否定性评价、焦虑和报复冲动；规范要素是依据——从居民公约的集体讨论、公示到国家立法程序，以及适格性、危害性、责难性等评价标准，最终完成对公安客体的确认。</p>
+        <p>③ 类型与转化：起初主要依靠居民公约、物业劝导和舆论谴责，体现约定公安客体（小共同体长期互动中拒斥的危害行为，具有地域性、不确定性，危害性相对较小）；随着危害性增大、影响溢出小共同体，国家通过正式法律规范予以规制，体现由约定公安客体向法定公安客体的转化。法定与约定均由三要素构成、遵循相同的证成逻辑，区别在要素强度；二者并非绝对割裂，也可发生法定向约定的转化。</p>
+        <p>④ 特性：高空抛物纳入治理体现了公安客体的客观实在性、治安危害性、规范性和时代性；其中“时代性”表现为安全认知、技术条件和制度安排的变化推动公安客体范围调整。</p>
+        <p>⑤ 治理：结合公安客体发展演化的动因（科技进步、经济社会转型、交往方式变迁）和特征（网络化与虚拟化、智能化与专业化、跨境化与流动性），社区治理应坚持依法处理、居民自治、技术防控和法治宣传相结合；用好监控等技术手段，完善居民公约和议事协商，注重源头预防和多元共治。</p>
+        <h4>参考要点</h4>
+        <p>高空抛物针对不特定人的人身、财产安全，威胁治安秩序和公共安全，属于公安客体。其构成要素包括：事实要素（多次发生、险些伤人，客观存在、可重复、可感知）、价值要素（居民普遍的否定性评价和报复冲动）、规范要素（居民公约的集体讨论、公示以及国家立法程序等评价程序，和适格性、危害性、责难性等评价标准）。起初居民公约、舆论谴责体现约定公安客体的规制；随着危害性增大、影响溢出小共同体，国家以正式法律规范介入，体现约定公安客体向法定公安客体的转化。二者均由三要素构成、遵循相同证成逻辑，区别在要素强度，并非绝对割裂。公安客体具有客观实在性、治安危害性、规范性、时代性，并随科技进步、经济社会转型和交往方式变迁而演化。社区防范此类风险，应坚持法治与自治、技术防控与宣传教育相结合，从源头预防和多元共治上下功夫。</p>
+      </div>
+    </details>
+  </div>
+  <p class="small muted" style="margin-bottom:0">此区仅网页提供，打印版 PDF 未收录。</p>
+</div>
+<!-- case-study-end -->
 
 <!-- fill-test-start -->
 <div class="card" id="fill-test">

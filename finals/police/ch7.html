@@ -42,6 +42,24 @@
 .trap-list{margin:6px 0 0;padding:0;list-style:none}
 .trap-list li{font-size:12.8px;line-height:1.75;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 10px;margin:7px 0;color:#854d0e}
 .trap-list b{color:#78350f}
+/* case-study-start */
+.case-box{border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff;margin-top:8px}
+.case-tag{display:inline-block;font-size:10.5px;color:#92400e;background:#fef3c7;border-radius:999px;padding:2px 8px;margin-bottom:6px}
+.case-title{font-weight:800;color:#312e81;font-size:14px;margin:2px 0 6px}
+.case-material{font-size:13px;line-height:1.8;color:#374151;background:#f8fafc;border-radius:8px;padding:9px 11px;margin:6px 0}
+.case-q{font-size:13px;line-height:1.8;color:#111827;margin:8px 0}
+.case-q div{margin:2px 0}
+.case-details{border:1px solid #c7d2fe;border-radius:10px;margin-top:8px;overflow:hidden}
+.case-details>summary{list-style:none;cursor:pointer;padding:10px 36px 10px 12px;font-size:13px;font-weight:700;color:#3730a3;background:#f8faff;position:relative}
+.case-details>summary::-webkit-details-marker{display:none}
+.case-details>summary::after{content:"＋";position:absolute;right:12px;top:9px;color:#6b7280;font-weight:700}
+.case-details[open]>summary::after{content:"－"}
+.case-answer{padding:10px 12px 12px;border-top:1px dashed #eef2f7}
+.case-answer p{font-size:12.8px;line-height:1.8;margin:5px 0;color:#374151}
+.case-answer h4{font-size:13px;margin:10px 0 3px;color:#312e81}
+.case-answer b{color:#1f2937}
+@media(max-width:520px){.case-material,.case-q{font-size:12.7px}.case-answer p{font-size:12.6px}}
+/* case-study-end */
 /* fill-test-start */
 .fill-list{display:grid;gap:8px;margin-top:8px}
 .fill-item{border:1px solid #e5e7eb;border-radius:10px;background:#fff;margin:0;overflow:hidden}
@@ -73,7 +91,7 @@
   <h2>怎么用这页</h2>
   <p class="small muted" style="margin-top:0">先背“考前速记”和结构，再按分组过 24 个名词解释，最后用 4 道思考题默写答题框架。这一章概念多，重点抓“含义与四特征—三类规范体系—协同—演化”四块。</p>
   <div class="toc">
-    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a><a href="#fill-test">填空自测</a>
+    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a><a href="#case-study">案例分析</a><a href="#fill-test">填空自测</a>
   </div>
 </div>
 
@@ -341,6 +359,39 @@
     <li><b>根本动因：</b>社会需求变化（尤其社会风险整体性变迁）；科技进步是重要动力，国家治理理念革新是重要引导，不能把三者简单并列或把科技当作唯一根本动因。</li>
   </ul>
 </div>
+
+
+<!-- case-study-start -->
+<div class="card" id="case-study">
+  <h2>案例分析 <span class="count">1</span></h2>
+  <p class="small muted" style="margin-top:0">案例题先自己写，再展开对照。答题提示：先亮知识点，再结合材料逐条分析，最后总结或提对策；不要只抄材料或只背理论。以下为复习编写的情境案例（非真实事件）。</p>
+  <div class="case-box">
+    <div class="case-tag">情境案例 · 复习编写（非真实事件）</div>
+    <div class="case-title">案例分析：网约房治理中的规范接力</div>
+    <div class="case-material"><b>材料：</b>某市近年来出现大量通过平台短租的“网约房”，在便利旅游和就业的同时，也出现入住人员身份登记不全、未成年人保护不到位、消防隐患等问题。起初，市公安局出台指导意见，要求经营者落实实名登记、可疑情况报告等制度；随后，市人大、市政府在听取公安、文旅、市场监管、消防救援等部门以及平台、房东代表意见后，依法完善地方立法，明确经营者、平台和监管部门的责任。市公安局又配套制定执法操作指引和检查标准。运行一段时间后，发现部分规定比较原则、部门间信息共享不畅，对“自助入住”等新情况缺少细化规则，于是修订实施细则，建立联合检查机制，并发布典型案例。</div>
+    <div class="case-q"><b>问题：</b>
+      <div>1. 结合材料，说明公安规范的含义、特征及体系构成。</div>
+      <div>2. 材料体现了怎样的公安规范协同？还存在哪些问题，应如何完善？</div>
+      <div>3. 结合公安规范发展演化的动因与趋势，分析该市为何要持续修订网约房管理规定。</div>
+    </div>
+    <details class="case-details">
+      <summary>先自己写，再看考点 · 答题框架 · 参考要点</summary>
+      <div class="case-answer">
+        <p><b>涉及考点：</b><span class="tag">公安规范的含义与特征</span><span class="tag">公安规范体系（政策/主体/客体）</span><span class="tag">公安规范协同（内容协调/效力协调）</span><span class="tag">公安规范协同的实现路径</span><span class="tag">公安规范发展演化的动因与趋势</span><span class="tag">法治主导下的公安规范体系建设</span></p>
+        <h4>答题框架</h4>
+        <p>① 含义与特征：公安规范是国家主导下各公安主体实践活动所应遵循的政策方针和法律法规等规则体系；具有规则性、保守性、公共性、强约束性。</p>
+        <p>② 体系构成：市公安局指导意见属于政策性规范（价值中枢、战略引领、治理引擎）；地方立法中关于网约房经营、入住登记、未成年人保护、消防等要求主要体现客体性规范（行为规制、场所管理、特殊行业管理、弱势群体保护）；执法操作指引、检查标准等主要体现主体性规范（组织法定性、程序确定性、责任终身性、技术标准）。三类规范相互牵引、功能耦合。</p>
+        <p>③ 协同与问题：材料体现了内容协调（多部门、多层级、平台和房东参与，回应实践需求）与效力协调（法律、法规、规章、指引、标准层次衔接）；问题在于部分规定原则化、规范滞后于“自助入住”等新情况、部门壁垒和信息共享不畅、实体性规范与程序性规范衔接不够。</p>
+        <p>④ 完善路径：坚持整体性原则，以价值共识破解部门分割；坚持功能互补，政策定目标、主体规范明权责程序、客体规范定对象和边界；坚持动态适应，及时修订实施细则，实现敏捷安全治理；同时发挥平台规则、行业自律等社会规范作用，加强合法性审查和权利救济。</p>
+        <p>⑤ 演化分析：根本上源于社会需求变化（尤其社会风险整体性变迁），科技进步和国家治理理念革新是重要动力；公安规范呈现体系性增强、内容精细化、内部互动性增强的趋势。因此网约房管理规范需要随新业态、新风险不断调整，在法治主导下实现规范体系的动态完善。</p>
+        <h4>参考要点</h4>
+        <p>公安规范是国家主导下各公安主体实践活动所应遵循的政策方针和法律法规等规则体系，具有规则性、保守性、公共性、强约束性。材料中，市公安局的指导意见属于政策性规范；地方立法中关于实名登记、未成年人保护、消防等要求主要体现客体性规范；执法操作指引、检查标准等主要体现主体性规范，三者围绕网约房治理形成功能耦合。材料既体现了内容协调——多部门、多层级并吸纳平台和房东意见，也体现了效力协调——法规、规章、指引、标准层次衔接；但仍存在规定原则化、规范滞后、部门壁垒、信息共享不畅、实体与程序衔接不够等问题。完善路径是坚持整体性原则、功能互补和动态适应，发挥平台规则等社会规范作用，加强合法性审查与权利救济。从根本上说，公安规范演化源于社会需求变化，尤其是社会风险整体性变迁；科技进步和治理理念革新是重要动力。公安规范发展呈现体系性增强、内容精细化、内部互动性增强的趋势，因此网约房管理规范必须持续修订、在法治轨道上动态完善。</p>
+      </div>
+    </details>
+  </div>
+  <p class="small muted" style="margin-bottom:0">此区仅网页提供，打印版 PDF 未收录。</p>
+</div>
+<!-- case-study-end -->
 
 <!-- fill-test-start -->
 <div class="card" id="fill-test">

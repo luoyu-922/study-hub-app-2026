@@ -42,6 +42,24 @@
 .trap-list{margin:6px 0 0;padding:0;list-style:none}
 .trap-list li{font-size:12.8px;line-height:1.75;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 10px;margin:7px 0;color:#854d0e}
 .trap-list b{color:#78350f}
+/* case-study-start */
+.case-box{border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff;margin-top:8px}
+.case-tag{display:inline-block;font-size:10.5px;color:#92400e;background:#fef3c7;border-radius:999px;padding:2px 8px;margin-bottom:6px}
+.case-title{font-weight:800;color:#312e81;font-size:14px;margin:2px 0 6px}
+.case-material{font-size:13px;line-height:1.8;color:#374151;background:#f8fafc;border-radius:8px;padding:9px 11px;margin:6px 0}
+.case-q{font-size:13px;line-height:1.8;color:#111827;margin:8px 0}
+.case-q div{margin:2px 0}
+.case-details{border:1px solid #c7d2fe;border-radius:10px;margin-top:8px;overflow:hidden}
+.case-details>summary{list-style:none;cursor:pointer;padding:10px 36px 10px 12px;font-size:13px;font-weight:700;color:#3730a3;background:#f8faff;position:relative}
+.case-details>summary::-webkit-details-marker{display:none}
+.case-details>summary::after{content:"＋";position:absolute;right:12px;top:9px;color:#6b7280;font-weight:700}
+.case-details[open]>summary::after{content:"－"}
+.case-answer{padding:10px 12px 12px;border-top:1px dashed #eef2f7}
+.case-answer p{font-size:12.8px;line-height:1.8;margin:5px 0;color:#374151}
+.case-answer h4{font-size:13px;margin:10px 0 3px;color:#312e81}
+.case-answer b{color:#1f2937}
+@media(max-width:520px){.case-material,.case-q{font-size:12.7px}.case-answer p{font-size:12.6px}}
+/* case-study-end */
 /* fill-test-start */
 .fill-list{display:grid;gap:8px;margin-top:8px}
 .fill-item{border:1px solid #e5e7eb;border-radius:10px;background:#fff;margin:0;overflow:hidden}
@@ -73,7 +91,7 @@
   <h2>怎么用这页</h2>
   <p class="small muted" style="margin-top:0">先背“考前速记”和结构，再按分组过 20 个名词解释，最后用 3 道思考题默写答题框架。本页另补“历时性发展、国家公安实践三大内容、个体实践与共同体”3 个考点。</p>
   <div class="toc">
-    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a><a href="#fill-test">填空自测</a>
+    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a><a href="#case-study">案例分析</a><a href="#fill-test">填空自测</a>
   </div>
 </div>
 
@@ -325,6 +343,39 @@
     <li><b>国家主导 ≠ 国家包办：</b>政治统治领域，国家公安主体处于绝对控制地位；社会管理服务领域，国家依然主导，但公共安全产品必须通过社会合作才能实现真正供给，二者是分工与协作关系。</li>
   </ul>
 </div>
+
+
+<!-- case-study-start -->
+<div class="card" id="case-study">
+  <h2>案例分析 <span class="count">1</span></h2>
+  <p class="small muted" style="margin-top:0">案例题先自己写，再展开对照。答题提示：先亮知识点，再结合材料逐条分析，最后总结或提对策；不要只抄材料或只背理论。以下为复习编写的情境案例（非真实事件）。</p>
+  <div class="case-box">
+    <div class="case-tag">情境案例 · 复习编写（非真实事件）</div>
+    <div class="case-title">案例分析：老城区夜市里的多元共治</div>
+    <div class="case-material"><b>材料：</b>某市老城区一条夜市街过去夜间盗窃、纠纷和占道经营问题较多，仅靠派出所民警巡逻难以全面覆盖。当地公安分局牵头，联合街道办、城管执法、市场监管等部门开展夜间联勤；社区居委会依托居民议事会，组织商户代表、物业公司保安和“平安志愿者”排班巡防；部分商户还自费加装监控并接入派出所视频平台。半年后，夜市警情下降，居民和商户满意度上升。但志愿者反映巡防缺少专业培训、人员流动性大，个别商户参与积极性不高，街道办与派出所之间的信息共享也不够顺畅。</div>
+    <div class="case-q"><b>问题：</b>
+      <div>1. 结合材料，指出夜市治理中出现了哪些类型的公安主体，并说明公安主体与公安机关的关系。</div>
+      <div>2. 结合材料，分析国家公安主体与社会公安主体的关系，并谈谈如何构建“一体多元”的公安主体格局。</div>
+      <div>3. 针对材料中反映的不足，提出完善多元主体协同治理的建议。</div>
+    </div>
+    <details class="case-details">
+      <summary>先自己写，再看考点 · 答题框架 · 参考要点</summary>
+      <div class="case-answer">
+        <p><b>涉及考点：</b><span class="tag">公安主体的含义与类型</span><span class="tag">国家公安主体（专职/非专职）</span><span class="tag">社会公安主体（市场化/自治性/志愿性）</span><span class="tag">国家与社会公安主体的关系</span><span class="tag">“一体多元”与主体间性治理</span></p>
+        <h4>答题框架</h4>
+        <p>① 定性：公安主体是为维护治安秩序和保障公共安全，依法参与公安实践的各类专门组织和群体的总称；公安主体不等于公安机关，后者只是国家公安主体中的专职力量之一。</p>
+        <p>② 分类对应材料：公安分局、派出所是国家专职公安主体；街道办、城管、市场监管在履行本职管理职能中协同参与，体现非专职国家公安主体的作用；居委会依托居民议事会组织巡防属于自治性公安主体；物业公司保安提供安全服务体现市场化公安主体的参与；平安志愿者属于志愿性公安主体。</p>
+        <p>③ 关系：国家公安主体与社会公安主体在权力来源（均来自人民授权）和目标（维护治安秩序）上具有一致性；但在权力依据、组织方式、强制力与作用方式上存在区别（硬强制与软强制）。国家公安主体居主导地位，社会公安主体是公安体系中不可或缺的组成部分，而不是可有可无的“帮手”。</p>
+        <p>④ “一体多元”：一体是坚持党对公共安全工作的集中统一领导，是前提保障；多元是国家、市场、社会、公民等各展其长，是基础支撑。要从主体性治理走向主体间协同治理，通过制度化协作实现功能互补、责任共担。</p>
+        <p>⑤ 改进建议：针对培训不足，建立志愿者岗前培训和传帮带机制；针对流动性大，完善激励与保障；针对商户积极性不高，明确权利义务，用议事协商和信用激励引导；针对信息共享不畅，健全街道与派出所的联席会商、信息互通和联合处置机制；同时强化基层党组织统筹作用，明确各主体职责边界，依法依规开展协同。</p>
+        <h4>参考要点</h4>
+        <p>该夜市治理体现了公安主体的多元化。公安分局、派出所属于国家公安主体中的专职力量；街道办、城管、市场监管在履行各自管理职责中参与秩序维护，体现非专职国家公安主体的协同作用；居委会依托居民议事会组织巡防属于自治性公安主体，物业公司保安提供安全服务体现市场化公安主体的参与，平安志愿者属于志愿性公安主体。国家公安主体与社会公安主体权力来源相同、目标一致，但在权力依据、组织方式、强制力与作用方式上有区别；国家居主导，社会是重要组成部分。构建“一体多元”格局，关键是坚持党的集中统一领导，同时发挥国家、市场、社会、公民各自优势，以制度化的主体间协同治理实现功能互补、责任共担。针对材料中的培训不足、激励不够、信息共享不畅等问题，应完善培训激励、议事协商、信息共享和法治保障，推动夜市治理从“各管一段”走向协同共治。</p>
+      </div>
+    </details>
+  </div>
+  <p class="small muted" style="margin-bottom:0">此区仅网页提供，打印版 PDF 未收录。</p>
+</div>
+<!-- case-study-end -->
 
 <!-- fill-test-start -->
 <div class="card" id="fill-test">

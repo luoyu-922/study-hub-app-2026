@@ -42,6 +42,24 @@
 .trap-list{margin:6px 0 0;padding:0;list-style:none}
 .trap-list li{font-size:12.8px;line-height:1.75;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 10px;margin:7px 0;color:#854d0e}
 .trap-list b{color:#78350f}
+/* case-study-start */
+.case-box{border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff;margin-top:8px}
+.case-tag{display:inline-block;font-size:10.5px;color:#92400e;background:#fef3c7;border-radius:999px;padding:2px 8px;margin-bottom:6px}
+.case-title{font-weight:800;color:#312e81;font-size:14px;margin:2px 0 6px}
+.case-material{font-size:13px;line-height:1.8;color:#374151;background:#f8fafc;border-radius:8px;padding:9px 11px;margin:6px 0}
+.case-q{font-size:13px;line-height:1.8;color:#111827;margin:8px 0}
+.case-q div{margin:2px 0}
+.case-details{border:1px solid #c7d2fe;border-radius:10px;margin-top:8px;overflow:hidden}
+.case-details>summary{list-style:none;cursor:pointer;padding:10px 36px 10px 12px;font-size:13px;font-weight:700;color:#3730a3;background:#f8faff;position:relative}
+.case-details>summary::-webkit-details-marker{display:none}
+.case-details>summary::after{content:"＋";position:absolute;right:12px;top:9px;color:#6b7280;font-weight:700}
+.case-details[open]>summary::after{content:"－"}
+.case-answer{padding:10px 12px 12px;border-top:1px dashed #eef2f7}
+.case-answer p{font-size:12.8px;line-height:1.8;margin:5px 0;color:#374151}
+.case-answer h4{font-size:13px;margin:10px 0 3px;color:#312e81}
+.case-answer b{color:#1f2937}
+@media(max-width:520px){.case-material,.case-q{font-size:12.7px}.case-answer p{font-size:12.6px}}
+/* case-study-end */
 /* fill-test-start */
 .fill-list{display:grid;gap:8px;margin-top:8px}
 .fill-item{border:1px solid #e5e7eb;border-radius:10px;background:#fff;margin:0;overflow:hidden}
@@ -73,7 +91,7 @@
   <h2>怎么用这页</h2>
   <p class="small muted" style="margin-top:0">先背“考前速记”和结构，再按分组过 24 个名词解释，最后用 5 道思考题默写答题框架。重点抓“概念本质与四功能四特点—三大价值导向—国家与社会两类行为—演化动因与三大趋势”。</p>
   <div class="toc">
-    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a><a href="#fill-test">填空自测</a>
+    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a><a href="#case-study">案例分析</a><a href="#fill-test">填空自测</a>
   </div>
 </div>
 
@@ -379,6 +397,39 @@
     <li><b>技术化 ≠ 技术万能：</b>技术革新同时带来算法伦理、数据隐私、技术依赖、执法透明度等挑战，必须在技术创新与制度规约之间寻求平衡，坚持法治原则、比例原则和程序正义。</li>
   </ul>
 </div>
+
+
+<!-- case-study-start -->
+<div class="card" id="case-study">
+  <h2>案例分析 <span class="count">1</span></h2>
+  <p class="small muted" style="margin-top:0">案例题先自己写，再展开对照。答题提示：先亮知识点，再结合材料逐条分析，最后总结或提对策；不要只抄材料或只背理论。以下为复习编写的情境案例（非真实事件）。</p>
+  <div class="case-box">
+    <div class="case-tag">情境案例 · 复习编写（非真实事件）</div>
+    <div class="case-title">案例分析：反诈防线上的多元共治</div>
+    <div class="case-material"><b>材料：</b>某市电信网络诈骗警情一度高发。市公安局建立涉诈预警劝阻机制，依托大数据研判对潜在受害人开展电话、上门劝阻，对涉案账户依法止付冻结；同时联合银行、通信运营商和互联网平台建立线索移送、快速处置通道，推动反诈宣传进社区、进学校、进企业。街道和社区组织网格员、平安志愿者开展“敲门行动”，帮助居民安装反诈应用；一些企业设立反诈专员，将反诈要求写入员工手册和平台用户协议。经过一年治理，该市电诈案件数和群众损失明显下降，但基层也反映：预警信息有时滞后、劝阻力量不足，部分群众对反诈宣传“听不进去”，志愿者队伍稳定性有待提高。</div>
+    <div class="case-q"><b>问题：</b>
+      <div>1. 结合材料，说明公安行为的含义、特点与主要功能。</div>
+      <div>2. 材料中体现了哪些类型的公安行为？请从国家公安行为与社会公安行为的角度加以分析。</div>
+      <div>3. 结合公安行为的价值导向和发展演化趋势，谈谈如何进一步提升反诈治理效能。</div>
+    </div>
+    <details class="case-details">
+      <summary>先自己写，再看考点 · 答题框架 · 参考要点</summary>
+      <div class="case-answer">
+        <p><b>涉及考点：</b><span class="tag">公安行为的含义、特点与功能</span><span class="tag">国家公安行为的层次与类型</span><span class="tag">社会公安行为的类型</span><span class="tag">国家公安行为与社会公安行为的区别与联系</span><span class="tag">公安行为的价值导向</span><span class="tag">公安行为发展演化的趋势</span></p>
+        <h4>答题框架</h4>
+        <p>① 含义、特点与功能：公安行为是对公安实践活动中所使用的方法与手段的概括；本质是社会控制的重要形式，包括正式控制与非正式控制。特点：法定性、权威性、强制性、多样性；功能：秩序构建、风险调控、价值整合、动态调适。</p>
+        <p>② 国家公安行为：预警劝阻、止付冻结、依法打击等体现行政类、法律类、技术类公安行为；反诈宣传进社区、进学校、进企业体现教育类；机制建设、平台和资源保障体现制度性、基础保障性行为。</p>
+        <p>③ 社会公安行为：社区网格员、平安志愿者“敲门行动”体现自组织类、互助类；企业反诈专员、员工手册、平台用户协议体现契约类；社区、学校、企业中的反诈宣传、邻里提醒和舆论引导体现道德类。国家与社会公安行为在功能上互补、规范上互鉴、运作上协同、价值上同构，国家主导、社会参与，共同织密反诈防线。</p>
+        <p>④ 价值导向：坚持国家理性导向（元规范、政治灵魂），维护国家主权安全、政权与制度安全、意识形态安全；坚持公共秩序与安全导向（实践桥梁），维护治安秩序、保障社会安全、防控安全风险；坚持以人民为中心导向（出发点和归宿），坚持人民主体地位、保障人民权益、依靠人民共创平安。</p>
+        <p>⑤ 提升效能：顺应协同化转型，健全公安、金融、通信、平台、社区、学校、企业等多方协同机制；顺应技术化革新，提升大数据预警的及时性和精准性，同时守住合法、比例和隐私边界；顺应预防化转变，把宣传教育和源头治理做深做实，用群众听得懂的方式提升防骗意识；同时加强志愿者培训、激励和保障，稳定基层力量。</p>
+        <h4>参考要点</h4>
+        <p>公安行为是对公安实践活动中所使用的方法与手段的概括，本质是社会控制的重要形式；具有法定性、权威性、强制性、多样性，发挥秩序构建、风险调控、价值整合、动态调适功能。材料中，公安机关的预警劝阻、止付冻结、依法打击属于国家公安行为，分别体现行政类、法律类、技术类等类型；反诈宣传体现教育类；机制和平台建设体现制度性、基础保障性行为。社区网格员、平安志愿者的“敲门行动”体现社会公安行为中的自组织类、互助类；企业反诈专员、员工手册和平台用户协议体现契约类；社区、学校、企业中的反诈宣传、邻里提醒和舆论引导体现道德类。国家公安行为与社会公安行为功能互补、规范互鉴、运作协同、价值同构。反诈治理应坚持国家理性导向、公共秩序与安全导向和以人民为中心导向，顺应协同化、技术化、预防化趋势：加强多部门、多主体协同，提升预警劝阻的及时性和精准性，深化宣传教育与源头治理，同时保障志愿者队伍的稳定性和专业性。</p>
+      </div>
+    </details>
+  </div>
+  <p class="small muted" style="margin-bottom:0">此区仅网页提供，打印版 PDF 未收录。</p>
+</div>
+<!-- case-study-end -->
 
 <!-- fill-test-start -->
 <div class="card" id="fill-test">
