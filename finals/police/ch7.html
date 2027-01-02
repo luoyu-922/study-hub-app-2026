@@ -42,6 +42,19 @@
 .trap-list{margin:6px 0 0;padding:0;list-style:none}
 .trap-list li{font-size:12.8px;line-height:1.75;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 10px;margin:7px 0;color:#854d0e}
 .trap-list b{color:#78350f}
+/* fill-test-start */
+.fill-list{display:grid;gap:8px;margin-top:8px}
+.fill-item{border:1px solid #e5e7eb;border-radius:10px;background:#fff;margin:0;overflow:hidden}
+.fill-item>summary{list-style:none;cursor:pointer;padding:10px 78px 10px 12px;font-size:13px;line-height:1.75;color:#111827;position:relative}
+.fill-item>summary::-webkit-details-marker{display:none}
+.fill-item>summary::after{content:"看答案";position:absolute;right:10px;top:9px;font-size:11px;font-weight:700;color:#4338ca;background:#eef2ff;border-radius:999px;padding:2px 8px}
+.fill-item[open]>summary::after{content:"收起"}
+.fill-no{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;min-width:20px;text-align:center;font-size:11px;font-weight:700;padding:1px 6px;margin-right:6px}
+.fill-answer{border-top:1px dashed #eef2f7;padding:8px 12px 10px}
+.fill-answer p{font-size:12.8px;line-height:1.8;margin:0;color:#374151}
+.fill-answer b{color:#312e81}
+@media(max-width:520px){.fill-item>summary{font-size:12.7px;padding-right:70px}}
+/* fill-test-end */
 @media(max-width:520px){.term-def{font-size:12.7px}.q-card>summary{font-size:13px}.q-body p,.q-body ul{font-size:12.6px}}
 </style></head>
 <body><div class="wrap">
@@ -60,7 +73,7 @@
   <h2>怎么用这页</h2>
   <p class="small muted" style="margin-top:0">先背“考前速记”和结构，再按分组过 24 个名词解释，最后用 4 道思考题默写答题框架。这一章概念多，重点抓“含义与四特征—三类规范体系—协同—演化”四块。</p>
   <div class="toc">
-    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a>
+    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a><a href="#fill-test">填空自测</a>
   </div>
 </div>
 
@@ -328,6 +341,24 @@
     <li><b>根本动因：</b>社会需求变化（尤其社会风险整体性变迁）；科技进步是重要动力，国家治理理念革新是重要引导，不能把三者简单并列或把科技当作唯一根本动因。</li>
   </ul>
 </div>
+
+<!-- fill-test-start -->
+<div class="card" id="fill-test">
+  <h2>填空自测 <span class="count">8</span></h2>
+  <p class="small muted" style="margin-top:0">轻量自测：只考年份、数字、分类和核心表述；先自己填，再点右侧“看答案”核对，约 3 分钟，适合考前查漏。</p>
+  <div class="fill-list">
+    <details class="fill-item"><summary><span class="fill-no">1</span>公安规范的四大特征：规则性、____、公共性、____。</summary><div class="fill-answer"><p><b>答案：</b>保守性；强约束性</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">2</span>公安规范体系由____规范（价值中枢、战略引领、治理引擎）、____规范（重要枢纽、权力规制）、____规范（规制基准、行为调控）构成。</summary><div class="fill-answer"><p><b>答案：</b>政策性；主体性；客体性</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">3</span>公安主体性规范的三大特性：组织法定性、____、____。</summary><div class="fill-answer"><p><b>答案：</b>程序确定性；责任终身性</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">4</span>公安客体性规范的五种类型：行为规制、____、场所管理、____、弱势群体保护。</summary><div class="fill-answer"><p><b>答案：</b>物品管制；特殊行业管理</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">5</span>公安规范协同的核心是____、层次分明，表现为内容协调和____协调。</summary><div class="fill-answer"><p><b>答案：</b>内部自洽；效力</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">6</span>公安规范发展演化的根本动因是____变化（尤其社会风险整体性变迁），科技进步是重要动力。</summary><div class="fill-answer"><p><b>答案：</b>社会需求</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">7</span>公安规范发展演化的趋势：____不断增强、内容越发精细化、____不断增强。</summary><div class="fill-answer"><p><b>答案：</b>体系性；内部互动性</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">8</span>公安规范协同的实现路径：整体性原则强化价值共识、____推动不同类型规范协同、____推动规范在协同中更新。</summary><div class="fill-answer"><p><b>答案：</b>功能互补；动态适应</p></div></details>
+  </div>
+  <p class="small muted" style="margin-bottom:0">此区仅网页提供，打印版 PDF 未收录。</p>
+</div>
+<!-- fill-test-end -->
 
 <div class="card small muted">依据：教材第七章《公安规范》（P149–171）原文；章节结构、名词解释和 4 道思考题均据原文整理，答题框架用于背诵，具体表述以教材和老师课件为准。</div>
 <div class="card small"><a href="index.html">← 公基复习主线</a>　·　<a href="ch1.html">第一章</a>　·　<a href="ch2.html">第二章</a>　·　<a href="ch3.html">第三章</a>　·　<a href="ch4.html">第四章</a>　·　<a href="ch5.html">第五章</a>　·　<a href="ch6.html">第六章</a>　·　<a href="ch8.html">第八章</a>　·　<a href="ch7.pdf">📄 打印版 PDF</a>　·　<a href="../index.html">期末复习</a></div>

@@ -42,6 +42,19 @@
 .trap-list{margin:6px 0 0;padding:0;list-style:none}
 .trap-list li{font-size:12.8px;line-height:1.75;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:8px 10px;margin:7px 0;color:#854d0e}
 .trap-list b{color:#78350f}
+/* fill-test-start */
+.fill-list{display:grid;gap:8px;margin-top:8px}
+.fill-item{border:1px solid #e5e7eb;border-radius:10px;background:#fff;margin:0;overflow:hidden}
+.fill-item>summary{list-style:none;cursor:pointer;padding:10px 78px 10px 12px;font-size:13px;line-height:1.75;color:#111827;position:relative}
+.fill-item>summary::-webkit-details-marker{display:none}
+.fill-item>summary::after{content:"看答案";position:absolute;right:10px;top:9px;font-size:11px;font-weight:700;color:#4338ca;background:#eef2ff;border-radius:999px;padding:2px 8px}
+.fill-item[open]>summary::after{content:"收起"}
+.fill-no{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;min-width:20px;text-align:center;font-size:11px;font-weight:700;padding:1px 6px;margin-right:6px}
+.fill-answer{border-top:1px dashed #eef2f7;padding:8px 12px 10px}
+.fill-answer p{font-size:12.8px;line-height:1.8;margin:0;color:#374151}
+.fill-answer b{color:#312e81}
+@media(max-width:520px){.fill-item>summary{font-size:12.7px;padding-right:70px}}
+/* fill-test-end */
 @media(max-width:520px){.term-def{font-size:12.7px}.q-card>summary{font-size:13px}.q-body p,.q-body ul{font-size:12.6px}}
 </style></head>
 <body><div class="wrap">
@@ -60,7 +73,7 @@
   <h2>怎么用这页</h2>
   <p class="small muted" style="margin-top:0">先背“考前速记”和结构，再按分组过 24 个名词解释，最后用 5 道思考题默写答题框架。重点抓“概念本质与四功能四特点—三大价值导向—国家与社会两类行为—演化动因与三大趋势”。</p>
   <div class="toc">
-    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a>
+    <a href="#quick">考前速记</a><a href="#structure">本章结构</a><a href="#terms">名词解释</a><a href="#questions">课后思考题</a><a href="#extra">补充考点</a><a href="#traps">易混点</a><a href="#fill-test">填空自测</a>
   </div>
 </div>
 
@@ -366,6 +379,24 @@
     <li><b>技术化 ≠ 技术万能：</b>技术革新同时带来算法伦理、数据隐私、技术依赖、执法透明度等挑战，必须在技术创新与制度规约之间寻求平衡，坚持法治原则、比例原则和程序正义。</li>
   </ul>
 </div>
+
+<!-- fill-test-start -->
+<div class="card" id="fill-test">
+  <h2>填空自测 <span class="count">8</span></h2>
+  <p class="small muted" style="margin-top:0">轻量自测：只考年份、数字、分类和核心表述；先自己填，再点右侧“看答案”核对，约 3 分钟，适合考前查漏。</p>
+  <div class="fill-list">
+    <details class="fill-item"><summary><span class="fill-no">1</span>公安行为的四大特点：法定性、权威性、____、____。</summary><div class="fill-answer"><p><b>答案：</b>强制性；多样性</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">2</span>公安行为的四大功能：秩序构建、____、价值整合、____。</summary><div class="fill-answer"><p><b>答案：</b>风险调控；动态调适</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">3</span>公安行为按权力来源与性质，分为____公安行为和____公安行为。</summary><div class="fill-answer"><p><b>答案：</b>国家；社会</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">4</span>国家公安行为包括制度性行为（顶层）、____行为（核心）、____行为（支撑）。</summary><div class="fill-answer"><p><b>答案：</b>执行性；基础保障性</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">5</span>国家公安行为的五种类型：行政类、____类、经济类、____类、技术类。</summary><div class="fill-answer"><p><b>答案：</b>法律；教育</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">6</span>社会公安行为的四种类型：自组织类、____类、道德类、____类。</summary><div class="fill-answer"><p><b>答案：</b>契约；互助</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">7</span>公安行为的三大价值导向：国家理性导向（____、政治灵魂）、公共秩序与安全导向（____）、以人民为中心导向（出发点和归宿）。</summary><div class="fill-answer"><p><b>答案：</b>元规范；实践桥梁</p></div></details>
+    <details class="fill-item"><summary><span class="fill-no">8</span>公安行为发展演化的三大趋势：行为模式____转型、行为方法技术化革新、行为导向____转变。</summary><div class="fill-answer"><p><b>答案：</b>协同化；预防化</p></div></details>
+  </div>
+  <p class="small muted" style="margin-bottom:0">此区仅网页提供，打印版 PDF 未收录。</p>
+</div>
+<!-- fill-test-end -->
 
 <div class="card small muted">依据：教材第八章《公安行为》（P172–198）原文；章节结构、名词解释和 5 道思考题均据原文整理，答题框架用于背诵，具体表述以教材和老师课件为准。</div>
 <div class="card small"><a href="index.html">← 公基复习主线</a>　·　<a href="ch1.html">第一章</a>　·　<a href="ch2.html">第二章</a>　·　<a href="ch3.html">第三章</a>　·　<a href="ch4.html">第四章</a>　·　<a href="ch5.html">第五章</a>　·　<a href="ch6.html">第六章</a>　·　<a href="ch7.html">第七章</a>　·　<a href="ch8.pdf">📄 打印版 PDF</a>　·　<a href="../index.html">期末复习</a></div>
